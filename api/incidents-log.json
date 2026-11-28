@@ -4500,5 +4500,81 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 90103 мс"
+ },
+ {
+  "name": "База знаний",
+  "slug": "server2",
+  "issue_number": 281,
+  "opened": "2026-11-28T17:07:01+00:00",
+  "resolved": "2026-11-28T17:10:37+00:00",
+  "minutes": 4,
+  "code": 0,
+  "ms": 90734,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90734 мс"
+ },
+ {
+  "name": "Москва",
+  "slug": "server7",
+  "issue_number": 281,
+  "opened": "2026-11-28T17:07:01+00:00",
+  "resolved": "2026-11-28T17:10:34+00:00",
+  "minutes": 4,
+  "code": 0,
+  "ms": 90091,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90734 мс"
+ },
+ {
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "issue_number": 281,
+  "opened": "2026-11-28T17:07:01+00:00",
+  "resolved": "2026-11-28T17:10:38+00:00",
+  "minutes": 4,
+  "code": 200,
+  "ms": 61316,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90734 мс"
+ },
+ {
+  "name": "Служба поддержки",
+  "slug": "server6",
+  "issue_number": 281,
+  "opened": "2026-11-28T17:07:01+00:00",
+  "resolved": "2026-11-28T17:10:35+00:00",
+  "minutes": 4,
+  "code": 200,
+  "ms": 60843,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90734 мс"
  }
 ]
