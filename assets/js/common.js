@@ -273,7 +273,8 @@ window.Runicore = (function () {
       const meta = card.querySelector('.ev-meta');
       const name = card.querySelector('b');
       if (!meta || !name) return;
-      const wrapped = meta.scrollHeight > meta.clientHeight + 1 || name.getClientRects().length > 1;
+      const lineHeight = parseFloat(getComputedStyle(meta).lineHeight) || 18;
+      const wrapped = meta.clientHeight > lineHeight * 1.5 || name.getClientRects().length > 1;
       if (wrapped) card.classList.add('compact');
     });
     if (container.dataset.compactBound) return;
