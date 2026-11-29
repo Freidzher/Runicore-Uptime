@@ -91,21 +91,27 @@ window.Runicore = (function () {
       : (mins ? ' title="' + esc('Сейчас: ' + new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' }) + ' МСК') + '"' : '');
     let rightInner = '';
     if (mins) {
-      // Long durations (e.g. "1 мес. 15 д. 3 ч. 43 мин.") do not fit a phone
-      // badge. Keep months/days on the first line and move hours/minutes to
-      // the second one; desktop stays on a single line.
+      // Long durations do not fit a phone badge: months/days stay on the first
+      // line, hours/minutes move to the second. Mark every trailing dot so a
+      // compact card can drop line-ending dots generically (д., ч. and so on).
       const durText = fmtDuration(mins);
-      const split = durText.match(/^(.*?)(\d+ ч\..*)$/);
-      let durHtml;
-      if (split) {
-        // "д." is the last token of the first mobile line — drop its dot there.
-        const head = split[1].replace(/ д\.$/, ' д');
-        const dot = head !== split[1] ? '<span class="ev-dot">.</span>' : '';
-        durHtml = '<span class="ev-dur-head">' + esc(head) + dot + '</span>' +
-                  '<span class="ev-dur-tail">' + esc(split[2]) + '</span>';
-      } else {
-        durHtml = esc(durText);
-      }
+      const split = durText.match(/^(.*?)(\d+ ч(?:\..*)?)$/);
+      const dotted = (s) => {
+        let out = '';
+        for (let i = 0; i < s.length; i++) {
+          if (s[i] === '.') {
+            const atEnd = s.slice(i + 1).trim() === '';
+            out += '<span class="ev-dot' + (atEnd ? ' ev-dot-end' : '') + '">.</span>';
+          } else {
+            out += esc(s[i]);
+          }
+        }
+        return out;
+      };
+      const durHtml = split
+        ? '<span class="ev-dur-head">' + dotted(split[1]) + '</span>' +
+          '<span class="ev-dur-tail">' + dotted(split[2]) + '</span>'
+        : dotted(durText);
       rightInner += '<span class="ev-dur"' + durTitle + '>🕑 ' + durHtml + '</span>';
     }
     if (cCount > 0) {
