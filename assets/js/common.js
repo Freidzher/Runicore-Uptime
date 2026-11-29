@@ -292,11 +292,9 @@ window.Runicore = (function () {
         popup.className = 'ev-popup';
         right.appendChild(popup);
       }
-      const meta = card.querySelector('.ev-meta');
-      const name = card.querySelector('b');
-      popup.textContent = [name ? name.textContent.trim() : '',
-                            meta ? meta.textContent.trim() : '',
-                            dur.textContent.trim()].filter(Boolean).join(' · ');
+      // Only the duration is useful here — the name and date are already
+      // visible on the card and would duplicate information.
+      popup.textContent = dur.textContent.trim();
       popup.classList.toggle('show');
     });
   }
