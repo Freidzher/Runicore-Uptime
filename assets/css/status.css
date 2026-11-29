@@ -131,6 +131,8 @@ h1 {
    long meta and the right column fit */
 @media (max-width: 480px) {
   .incident:not(.evt) { padding: 10px 12px; gap: 10px; }
+  .incident .ev-body b { font-size: .88rem; }
+  .incident .ev-meta { font-size: .72rem; }
   .incident .ev-dur { font-size: .72rem; padding: 1px 7px; text-align: center; }
   .incident .ev-dur-tail { display: block; margin-left: 16px; }
   /* Wrapped duration: every line ends without a dot */
@@ -139,7 +141,8 @@ h1 {
 }
 
 /* Compact card: only the duration pill remains; click it to reveal the date */
-.incident.compact .ev-meta, .incident.compact b { display: none; }
+.incident.compact .ev-body { display: none; }
+.incident.compact .ev-dur-head, .incident.compact .ev-dur-tail { display: none; }
 .incident.compact .ev-dot-end { display: none; }
 .ev-popup {
   display: none; position: absolute; right: 0; top: 100%; z-index: 6;

@@ -293,7 +293,10 @@ window.Runicore = (function () {
         right.appendChild(popup);
       }
       const meta = card.querySelector('.ev-meta');
-      popup.textContent = (meta ? meta.textContent.trim() : '') || dur.getAttribute('title') || '';
+      const name = card.querySelector('b');
+      popup.textContent = [name ? name.textContent.trim() : '',
+                            meta ? meta.textContent.trim() : '',
+                            dur.textContent.trim()].filter(Boolean).join(' · ');
       popup.classList.toggle('show');
     });
   }
