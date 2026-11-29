@@ -24,57 +24,5 @@
    "rkn"
   ],
   "desc": ""
- },
- {
-  "issue_number": 282,
-  "opened": "2026-11-29T07:32:27+00:00",
-  "name": "База знаний",
-  "slug": "server2",
-  "maintenance": false,
-  "mode": "incident",
-  "title": "База знаний — недоступен",
-  "desc": "- Код ошибки: 0\n- Время отклика: 90103 мс",
-  "code": 0,
-  "ms": 90103,
-  "event_id": "e2026-11-29T07:32:27+00:00-SERVER2"
- },
- {
-  "issue_number": 283,
-  "opened": "2026-11-29T07:32:27+00:00",
-  "name": "Подписка",
-  "slug": "server3",
-  "maintenance": false,
-  "mode": "incident",
-  "title": "Подписка — недоступен",
-  "desc": "- Код ошибки: 0\n- Время отклика: 90307 мс",
-  "code": 0,
-  "ms": 90307,
-  "event_id": "e2026-11-29T07:32:27+00:00-SERVER2"
- },
- {
-  "issue_number": 284,
-  "opened": "2026-11-29T07:32:27+00:00",
-  "name": "Сайт-визитка",
-  "slug": "server1",
-  "maintenance": false,
-  "mode": "incident",
-  "title": "Сайт-визитка — недоступен",
-  "desc": "- Код ошибки: 0\n- Время отклика: 90101 мс",
-  "code": 0,
-  "ms": 90101,
-  "event_id": "e2026-11-29T07:32:27+00:00-SERVER2"
- },
- {
-  "issue_number": 285,
-  "opened": "2026-11-29T07:31:58+00:00",
-  "name": "Служба поддержки",
-  "slug": "server6",
-  "maintenance": false,
-  "mode": "incident",
-  "title": "Служба поддержки — недоступен",
-  "desc": "- Код ошибки: 200\n- Время отклика: 60716 мс",
-  "code": 200,
-  "ms": 60716,
-  "event_id": "e2026-11-29T07:32:27+00:00-SERVER2"
  }
 ]
