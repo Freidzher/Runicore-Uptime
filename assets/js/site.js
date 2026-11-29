@@ -7,7 +7,7 @@
   const pastEl = document.getElementById('past');
   const pastPagerEl = document.getElementById('pastPager');
   const tabs = document.getElementById('rangeTabs');
-  const { EMOJI_RE, setFooterYear, fetchJson, renderPager, groupByIssue, renderEventGroup, esc, dataTimestamp, renderUpdated } = window.Runicore;
+  const { EMOJI_RE, setFooterYear, fetchJson, renderPager, groupByIssue, renderEventGroup, enforceCompact, esc, dataTimestamp, renderUpdated } = window.Runicore;
 
   setFooterYear();
 
@@ -254,6 +254,7 @@
       if (activeEl) {
         activeEl.innerHTML = '';
         for (const g of activeGroups) renderEventGroup(activeEl, g, true, sumBySlug, commentsByIssue);
+        enforceCompact(activeEl);
       }
       const activeTitle = document.getElementById('activeTitle');
       if (activeTitle) {
@@ -287,6 +288,7 @@
     for (const g of allPastGroups.slice(start, start + PAST_PAGE_SIZE)) {
       renderEventGroup(pastEl, g, !g.main.resolved, sumBySlug, commentsByIssue);
     }
+    enforceCompact(pastEl);
     renderPager(pastPagerEl, total, pastPage, (p) => { pastPage = p; renderPast(); });
   }
 

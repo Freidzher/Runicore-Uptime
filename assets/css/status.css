@@ -131,10 +131,21 @@ h1 {
    long meta and the right column fit */
 @media (max-width: 480px) {
   .incident:not(.evt) { padding: 10px 12px; gap: 10px; }
-  .incident .ev-dur { font-size: .72rem; padding: 1px 7px; }
+  .incident .ev-dur { font-size: .72rem; padding: 1px 7px; text-align: center; }
   .incident .ev-dur-tail { display: block; margin-left: 16px; }
+  .incident .ev-dot { display: none; }
   .incident .comment-badge { font-size: .75rem; }
 }
+
+/* Compact card: only the duration pill remains; click it to reveal the date */
+.incident.compact .ev-meta, .incident.compact b { display: none; }
+.ev-popup {
+  display: none; position: absolute; right: 0; top: 100%; z-index: 6;
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 6px 9px; font-size: .72rem; color: var(--text); white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+.ev-popup.show { display: block; }
 
 /* Service favicon/emoji on the event card */
 .incident .ev-fav { width: 16px; height: 16px; border-radius: 4px; vertical-align: -3px; margin-right: 8px; }

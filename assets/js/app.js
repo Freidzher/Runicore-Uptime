@@ -6,7 +6,7 @@
   const incEl = document.getElementById('incidents');
   const pastEl = document.getElementById('past');
   const pastPagerEl = document.getElementById('pastPager');
-  const { EMOJI_RE, setFooterYear, fetchJson, renderPager, groupByIssue, renderEventGroup, dataTimestamp, renderUpdated } = window.Runicore;
+  const { EMOJI_RE, setFooterYear, fetchJson, renderPager, groupByIssue, renderEventGroup, enforceCompact, dataTimestamp, renderUpdated } = window.Runicore;
 
   const PAST_PAGE_SIZE = 10;
   let allPastGroups = [];
@@ -123,6 +123,7 @@
     incTitleEl.textContent = '⚡️ Активные события' + (openList.length ? ' (' + openList.length + ')' : '');
     incTitleEl.style.display = openGroups.length ? '' : 'none';
     for (const g of openGroups) renderEventGroup(incEl, g, true, sumBySlug, byIssue);
+    enforceCompact(incEl);
 
     // Past events ordered by issue number (issue number = creation order).
     const pastList = (log || []).filter((i) => !i.hidden && !activeNums.has(i.issue_number))
@@ -146,8 +147,16 @@
     for (const g of allPastGroups.slice(start, start + PAST_PAGE_SIZE)) {
       renderEventGroup(pastEl, g, false, sumBySlug, commentsByIssue);
     }
+    enforceCompact(pastEl);
     renderPager(pastPagerEl, total, pastPage, (p) => { pastPage = p; renderPast(); });
   }
+
+  // Re-evaluate wrapping when the viewport changes (debounced).
+  let compactTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(compactTimer);
+    compactTimer = setTimeout(() => { enforceCompact(incEl); enforceCompact(pastEl); }, 150);
+  });
 
   await loadAll();
   setInterval(loadAll, 60000);

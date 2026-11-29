@@ -32,7 +32,7 @@ window.Runicore = (function () {
     if (months) parts.push(months + ' мес.');
     if (days) parts.push(days + ' д.');
     if (hours) parts.push(hours + ' ч.');
-    if (mins) parts.push(mins + ' мин.');
+    if (mins) parts.push(mins + ' мин');
     return parts.length ? parts.join(' ') : '0 мин.';
   }
 
@@ -96,10 +96,16 @@ window.Runicore = (function () {
       // the second one; desktop stays on a single line.
       const durText = fmtDuration(mins);
       const split = durText.match(/^(.*?)(\d+ ч\..*)$/);
-      const durHtml = split
-        ? '<span class="ev-dur-head">' + esc(split[1]) + '</span>' +
-          '<span class="ev-dur-tail">' + esc(split[2]) + '</span>'
-        : esc(durText);
+      let durHtml;
+      if (split) {
+        // "д." is the last token of the first mobile line — drop its dot there.
+        const head = split[1].replace(/ д\.$/, ' д');
+        const dot = head !== split[1] ? '<span class="ev-dot">.</span>' : '';
+        durHtml = '<span class="ev-dur-head">' + esc(head) + dot + '</span>' +
+                  '<span class="ev-dur-tail">' + esc(split[2]) + '</span>';
+      } else {
+        durHtml = esc(durText);
+      }
       rightInner += '<span class="ev-dur"' + durTitle + '>🕑 ' + durHtml + '</span>';
     }
     if (cCount > 0) {
@@ -252,6 +258,40 @@ window.Runicore = (function () {
     el.appendChild(jump);
   }
 
+  // Narrow screens: if the service name or the date line would wrap, hide both
+  // and leave just the duration pill. Clicking the pill reveals the date/time.
+  function enforceCompact(container) {
+    if (!container) return;
+    container.querySelectorAll('.incident:not(.evt)').forEach((card) => {
+      card.classList.remove('compact');
+      const meta = card.querySelector('.ev-meta');
+      const name = card.querySelector('b');
+      if (!meta || !name) return;
+      const wrapped = meta.scrollHeight > meta.clientHeight + 1 || name.getClientRects().length > 1;
+      if (wrapped) card.classList.add('compact');
+    });
+    if (container.dataset.compactBound) return;
+    container.dataset.compactBound = '1';
+    container.addEventListener('click', (e) => {
+      const dur = e.target.closest ? e.target.closest('.ev-dur') : null;
+      if (!dur) return;
+      const card = dur.closest('.incident');
+      if (!card || !card.classList.contains('compact')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const right = dur.parentElement;
+      let popup = right.querySelector('.ev-popup');
+      if (!popup) {
+        popup = document.createElement('span');
+        popup.className = 'ev-popup';
+        right.appendChild(popup);
+      }
+      const meta = card.querySelector('.ev-meta');
+      popup.textContent = (meta ? meta.textContent.trim() : '') || dur.getAttribute('title') || '';
+      popup.classList.toggle('show');
+    });
+  }
+
   // Data (api/, history/) lives in the 'data' branch and is baked into the Pages
   // artifact on every monitor run (the deploy is dispatched with ref=data, so
   // its commit SHA changes each time). Read it from the same origin first: no
@@ -320,5 +360,5 @@ window.Runicore = (function () {
     return LABEL_SHORT[mode] || (mode ? mode[0].toUpperCase() + mode.slice(1) : 'Сбой');
   }
 
-  return { EMOJI_RE, esc, fmtTs, pluralMin, fmtDuration, modeOf, statusText, liveMinutes, labelPrefix, incidentCard, eventIconHtml, groupByIssue, renderEventGroup, setFooterYear, fetchJson, renderPager, dataTimestamp, renderUpdated };
+  return { EMOJI_RE, esc, fmtTs, pluralMin, fmtDuration, modeOf, statusText, liveMinutes, labelPrefix, incidentCard, eventIconHtml, groupByIssue, renderEventGroup, enforceCompact, setFooterYear, fetchJson, renderPager, dataTimestamp, renderUpdated };
 })();
