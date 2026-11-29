@@ -112,7 +112,7 @@ window.Runicore = (function () {
         ? '<span class="ev-dur-head">' + dotted(split[1]) + '</span>' +
           '<span class="ev-dur-tail">' + dotted(split[2]) + '</span>'
         : dotted(durText);
-      rightInner += '<span class="ev-dur"' + durTitle + '>🕑 ' + durHtml + '</span>';
+      rightInner += '<span class="ev-dur"' + durTitle + '>🕑 <span class="ev-dur-text">' + durHtml + '</span></span>';
     }
     if (cCount > 0) {
       rightInner += '<span class="comment-badge" title="' + esc('Комментариев: ' + cCount) + '">💬 ' + cCount + '</span>';

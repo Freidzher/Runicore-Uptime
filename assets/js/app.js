@@ -151,6 +151,12 @@
     renderPager(pastPagerEl, total, pastPage, (p) => { pastPage = p; renderPast(); });
   }
 
+  // Web fonts change text metrics after the first render — re-check wrapping
+  // once they are ready so cards collapse at the final layout.
+  function recheckCompact() { enforceCompact(incEl); enforceCompact(pastEl); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(recheckCompact);
+  window.addEventListener('load', recheckCompact);
+
   // Re-evaluate wrapping when the viewport changes (debounced).
   let compactTimer = 0;
   window.addEventListener('resize', () => {

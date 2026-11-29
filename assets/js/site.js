@@ -302,6 +302,11 @@
     tabs.querySelector('button[data-r="24"]').classList.add('active');
   }
 
+  // Re-check wrapping once web fonts are loaded (metrics change after render).
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { enforceCompact(activeEl); enforceCompact(pastEl); });
+  }
+
   await load();
   setInterval(load, 60000);
 })();

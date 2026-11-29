@@ -141,7 +141,7 @@ h1 {
 }
 
 /* Compact card: only the duration pill remains; click it to reveal the date */
-.incident.compact .ev-dur-head, .incident.compact .ev-dur-tail { display: none; }
+.incident.compact .ev-dur-text { display: none; }
 .incident.compact .ev-dot-end { display: none; }
 .ev-popup {
   display: none; position: absolute; right: 0; top: 100%; z-index: 6;
