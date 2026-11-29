@@ -535,6 +535,7 @@ def close_incident(key: str, incidents: dict, result: dict, repo: str) -> None:
         "name": info.get("name", key),
         "slug": slugify(key),
         "issue_number": num,
+        "event_id": info.get("event_id"),
         "opened": info["opened"],
         "resolved": last_ok_ts,
         "minutes": minutes,

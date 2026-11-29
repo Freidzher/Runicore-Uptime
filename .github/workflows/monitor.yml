@@ -43,7 +43,7 @@ jobs:
           GH_TOKEN: ${{ secrets.FINE_GRAINED_TOKEN || github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
 
-      - name: Publish data (branch 'data', ~7 days of history)
+      - name: Publish data (branch 'data', ~30 days of history)
         env:
           GH_TOKEN: ${{ secrets.FINE_GRAINED_TOKEN || github.token }}
         run: |
