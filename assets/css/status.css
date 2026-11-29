@@ -132,6 +132,7 @@ h1 {
 @media (max-width: 480px) {
   .incident:not(.evt) { padding: 10px 12px; gap: 10px; }
   .incident .ev-dur { font-size: .72rem; padding: 1px 7px; }
+  .incident .ev-dur-tail { display: block; margin-left: 16px; }
   .incident .comment-badge { font-size: .75rem; }
 }
 

@@ -90,7 +90,18 @@ window.Runicore = (function () {
       ? ' title="' + esc('По ' + resolved + ' МСК') + '"'
       : (mins ? ' title="' + esc('Сейчас: ' + new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' }) + ' МСК') + '"' : '');
     let rightInner = '';
-    if (mins) rightInner += '<span class="ev-dur"' + durTitle + '>🕑 ' + esc(fmtDuration(mins)) + '</span>';
+    if (mins) {
+      // Long durations (e.g. "1 мес. 15 д. 3 ч. 43 мин.") do not fit a phone
+      // badge. Keep months/days on the first line and move hours/minutes to
+      // the second one; desktop stays on a single line.
+      const durText = fmtDuration(mins);
+      const split = durText.match(/^(.*?)(\d+ ч\..*)$/);
+      const durHtml = split
+        ? '<span class="ev-dur-head">' + esc(split[1]) + '</span>' +
+          '<span class="ev-dur-tail">' + esc(split[2]) + '</span>'
+        : esc(durText);
+      rightInner += '<span class="ev-dur"' + durTitle + '>🕑 ' + durHtml + '</span>';
+    }
     if (cCount > 0) {
       rightInner += '<span class="comment-badge" title="' + esc('Комментариев: ' + cCount) + '">💬 ' + cCount + '</span>';
     }
