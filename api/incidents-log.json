@@ -5100,5 +5100,105 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 90388 мс"
+ },
+ {
+  "name": "База знаний",
+  "slug": "server2",
+  "issue_number": 289,
+  "event_id": "e2026-12-02T08:51:41+00:00-SERVER2",
+  "opened": "2026-12-02T08:51:41+00:00",
+  "resolved": "2026-12-02T08:55:33+00:00",
+  "minutes": 4,
+  "code": 200,
+  "ms": 61352,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 61352 мс"
+ },
+ {
+  "name": "Подписка",
+  "slug": "server3",
+  "issue_number": 289,
+  "event_id": "e2026-12-02T08:51:41+00:00-SERVER2",
+  "opened": "2026-12-02T08:51:41+00:00",
+  "resolved": "2026-12-02T08:55:31+00:00",
+  "minutes": 4,
+  "code": 200,
+  "ms": 60882,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 61352 мс"
+ },
+ {
+  "name": "Москва",
+  "slug": "server7",
+  "issue_number": 289,
+  "event_id": "e2026-12-02T08:51:41+00:00-SERVER2",
+  "opened": "2026-12-02T08:51:41+00:00",
+  "resolved": "2026-12-02T08:55:30+00:00",
+  "minutes": 4,
+  "code": 22,
+  "ms": 60235,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 61352 мс"
+ },
+ {
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "issue_number": 289,
+  "event_id": "e2026-12-02T08:51:41+00:00-SERVER2",
+  "opened": "2026-12-02T08:51:41+00:00",
+  "resolved": "2026-12-02T08:55:32+00:00",
+  "minutes": 4,
+  "code": 0,
+  "ms": 90158,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 61352 мс"
+ },
+ {
+  "name": "Служба поддержки",
+  "slug": "server6",
+  "issue_number": 289,
+  "event_id": "e2026-12-02T08:51:41+00:00-SERVER2",
+  "opened": "2026-12-02T08:51:41+00:00",
+  "resolved": "2026-12-02T08:55:31+00:00",
+  "minutes": 4,
+  "code": 0,
+  "ms": 90419,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 61352 мс"
  }
 ]
