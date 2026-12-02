@@ -24,5 +24,57 @@
    "rkn"
   ],
   "desc": ""
+ },
+ {
+  "issue_number": 291,
+  "opened": "2026-12-02T12:32:31+00:00",
+  "name": "База знаний",
+  "slug": "server2",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90661 мс",
+  "event_id": "e2026-12-02T12:32:31+00:00-SERVER2",
+  "code": 0,
+  "ms": 90661
+ },
+ {
+  "issue_number": 291,
+  "opened": "2026-12-02T12:32:31+00:00",
+  "name": "Москва",
+  "slug": "server7",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90661 мс",
+  "event_id": "e2026-12-02T12:32:31+00:00-SERVER2",
+  "code": 0,
+  "ms": 90044
+ },
+ {
+  "issue_number": 291,
+  "opened": "2026-12-02T12:32:31+00:00",
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90661 мс",
+  "event_id": "e2026-12-02T12:32:31+00:00-SERVER2",
+  "code": 0,
+  "ms": 90303
+ },
+ {
+  "issue_number": 291,
+  "opened": "2026-12-02T12:32:31+00:00",
+  "name": "Служба поддержки",
+  "slug": "server6",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90661 мс",
+  "event_id": "e2026-12-02T12:32:31+00:00-SERVER2",
+  "code": 200,
+  "ms": 60750
  }
 ]
