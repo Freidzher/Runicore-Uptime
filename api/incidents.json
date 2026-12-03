@@ -24,5 +24,44 @@
    "rkn"
   ],
   "desc": ""
+ },
+ {
+  "issue_number": 292,
+  "opened": "2026-12-03T06:37:03+00:00",
+  "name": "База знаний",
+  "slug": "server2",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 91051 мс",
+  "event_id": "e2026-12-03T06:37:03+00:00-SERVER2",
+  "code": 0,
+  "ms": 91051
+ },
+ {
+  "issue_number": 292,
+  "opened": "2026-12-03T06:37:03+00:00",
+  "name": "Москва",
+  "slug": "server7",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 91051 мс",
+  "event_id": "e2026-12-03T06:37:03+00:00-SERVER2",
+  "code": 22,
+  "ms": 60139
+ },
+ {
+  "issue_number": 292,
+  "opened": "2026-12-03T06:37:03+00:00",
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 91051 мс",
+  "event_id": "e2026-12-03T06:37:03+00:00-SERVER2",
+  "code": 0,
+  "ms": 90651
  }
 ]
