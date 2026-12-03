@@ -5540,5 +5540,85 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 200\n- Время отклика: 61110 мс"
+ },
+ {
+  "name": "База знаний",
+  "slug": "server2",
+  "issue_number": 294,
+  "event_id": "e2026-12-03T08:32:35+00:00-SERVER2",
+  "opened": "2026-12-03T08:32:35+00:00",
+  "resolved": "2026-12-03T08:35:33+00:00",
+  "minutes": 3,
+  "code": 0,
+  "ms": 90223,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90223 мс"
+ },
+ {
+  "name": "Подписка",
+  "slug": "server3",
+  "issue_number": 294,
+  "event_id": "e2026-12-03T08:32:35+00:00-SERVER2",
+  "opened": "2026-12-03T08:32:35+00:00",
+  "resolved": "2026-12-03T08:35:32+00:00",
+  "minutes": 3,
+  "code": 0,
+  "ms": 90424,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90223 мс"
+ },
+ {
+  "name": "Москва",
+  "slug": "server7",
+  "issue_number": 294,
+  "event_id": "e2026-12-03T08:32:35+00:00-SERVER2",
+  "opened": "2026-12-03T08:32:35+00:00",
+  "resolved": "2026-12-03T08:35:31+00:00",
+  "minutes": 3,
+  "code": 22,
+  "ms": 60254,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90223 мс"
+ },
+ {
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "issue_number": 294,
+  "event_id": "e2026-12-03T08:32:35+00:00-SERVER2",
+  "opened": "2026-12-03T08:32:35+00:00",
+  "resolved": "2026-12-03T08:35:32+00:00",
+  "minutes": 3,
+  "code": 0,
+  "ms": 90804,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90223 мс"
  }
 ]
