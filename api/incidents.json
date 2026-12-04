@@ -24,5 +24,70 @@
    "rkn"
   ],
   "desc": ""
+ },
+ {
+  "issue_number": 301,
+  "opened": "2026-12-04T07:12:12+00:00",
+  "name": "База знаний",
+  "slug": "server2",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90241 мс",
+  "event_id": "e2026-12-04T07:12:12+00:00-SERVER2",
+  "code": 0,
+  "ms": 90241
+ },
+ {
+  "issue_number": 301,
+  "opened": "2026-12-04T07:12:12+00:00",
+  "name": "Подписка",
+  "slug": "server3",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90241 мс",
+  "event_id": "e2026-12-04T07:12:12+00:00-SERVER2",
+  "code": 200,
+  "ms": 60706
+ },
+ {
+  "issue_number": 301,
+  "opened": "2026-12-04T07:12:12+00:00",
+  "name": "Москва",
+  "slug": "server7",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90241 мс",
+  "event_id": "e2026-12-04T07:12:12+00:00-SERVER2",
+  "code": 0,
+  "ms": 90065
+ },
+ {
+  "issue_number": 301,
+  "opened": "2026-12-04T07:12:12+00:00",
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90241 мс",
+  "event_id": "e2026-12-04T07:12:12+00:00-SERVER2",
+  "code": 0,
+  "ms": 90801
+ },
+ {
+  "issue_number": 301,
+  "opened": "2026-12-04T07:12:12+00:00",
+  "name": "Служба поддержки",
+  "slug": "server6",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90241 мс",
+  "event_id": "e2026-12-04T07:12:12+00:00-SERVER2",
+  "code": 0,
+  "ms": 90097
  }
 ]
