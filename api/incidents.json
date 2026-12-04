@@ -24,44 +24,5 @@
    "rkn"
   ],
   "desc": ""
- },
- {
-  "issue_number": 304,
-  "opened": "2026-12-04T12:17:16+00:00",
-  "name": "База знаний",
-  "slug": "server2",
-  "maintenance": false,
-  "mode": "incident",
-  "title": "База знаний — недоступен",
-  "desc": "- Код ошибки: 0\n- Время отклика: 90723 мс",
-  "code": 0,
-  "ms": 90723,
-  "event_id": "e2026-12-04T12:17:16+00:00-SERVER2"
- },
- {
-  "issue_number": 305,
-  "opened": "2026-12-04T12:17:15+00:00",
-  "name": "Подписка",
-  "slug": "server3",
-  "maintenance": false,
-  "mode": "incident",
-  "title": "Подписка — недоступен",
-  "desc": "- Код ошибки: 0\n- Время отклика: 90264 мс",
-  "code": 0,
-  "ms": 90264,
-  "event_id": "e2026-12-04T12:17:16+00:00-SERVER2"
- },
- {
-  "issue_number": 306,
-  "opened": "2026-12-04T12:17:16+00:00",
-  "name": "Сайт-визитка",
-  "slug": "server1",
-  "maintenance": false,
-  "mode": "incident",
-  "title": "Сайт-визитка — недоступен",
-  "desc": "- Код ошибки: 0\n- Время отклика: 90762 мс",
-  "code": 0,
-  "ms": 90762,
-  "event_id": "e2026-12-04T12:17:16+00:00-SERVER2"
  }
 ]
