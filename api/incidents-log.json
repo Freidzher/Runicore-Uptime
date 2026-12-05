@@ -7496,5 +7496,25 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 90638 мс"
+ },
+ {
+  "name": "Москва",
+  "slug": "server7",
+  "issue_number": 326,
+  "event_id": "e2026-12-05T20:22:08+00:00-SERVER7",
+  "opened": "2026-12-05T20:22:08+00:00",
+  "resolved": "2026-12-05T20:25:28+00:00",
+  "minutes": 3,
+  "code": 0,
+  "ms": 90091,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "Москва — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90091 мс"
  }
 ]
