@@ -24,18 +24,5 @@
    "rkn"
   ],
   "desc": ""
- },
- {
-  "issue_number": 318,
-  "opened": "2026-12-05T10:32:21+00:00",
-  "name": "Москва",
-  "slug": "server7",
-  "maintenance": false,
-  "mode": "incident",
-  "title": "Москва — недоступен",
-  "desc": "- Код ошибки: 0\n- Время отклика: 90048 мс",
-  "event_id": "e2026-12-05T10:32:21+00:00-SERVER7",
-  "code": 0,
-  "ms": 90048
  }
 ]
