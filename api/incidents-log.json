@@ -7416,5 +7416,85 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 90278 мс"
+ },
+ {
+  "name": "Подписка",
+  "slug": "server3",
+  "issue_number": 323,
+  "event_id": "e2026-12-05T20:12:08+00:00-SERVER2",
+  "opened": "2026-12-05T20:12:07+00:00",
+  "resolved": "2026-12-05T20:15:48+00:00",
+  "minutes": 4,
+  "code": 0,
+  "ms": 90252,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "Подписка — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90252 мс"
+ },
+ {
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "issue_number": 324,
+  "event_id": "e2026-12-05T20:12:08+00:00-SERVER2",
+  "opened": "2026-12-05T20:12:07+00:00",
+  "resolved": "2026-12-05T20:15:49+00:00",
+  "minutes": 4,
+  "code": 0,
+  "ms": 90241,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "Сайт-визитка — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90241 мс"
+ },
+ {
+  "name": "Служба поддержки",
+  "slug": "server6",
+  "issue_number": 325,
+  "event_id": "e2026-12-05T20:12:08+00:00-SERVER2",
+  "opened": "2026-12-05T20:12:07+00:00",
+  "resolved": "2026-12-05T20:15:48+00:00",
+  "minutes": 4,
+  "code": 0,
+  "ms": 90295,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "Служба поддержки — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90295 мс"
+ },
+ {
+  "name": "База знаний",
+  "slug": "server2",
+  "issue_number": 322,
+  "event_id": "e2026-12-05T20:12:08+00:00-SERVER2",
+  "opened": "2026-12-05T20:12:08+00:00",
+  "resolved": "2026-12-05T20:15:49+00:00",
+  "minutes": 4,
+  "code": 0,
+  "ms": 90638,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90638 мс"
  }
 ]
