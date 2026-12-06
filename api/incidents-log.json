@@ -7616,5 +7616,105 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 90122 мс"
+ },
+ {
+  "name": "База знаний",
+  "slug": "server2",
+  "issue_number": 328,
+  "event_id": "e2026-12-06T06:42:10+00:00-SERVER2",
+  "opened": "2026-12-06T06:42:10+00:00",
+  "resolved": "2026-12-06T06:45:40+00:00",
+  "minutes": 4,
+  "code": 0,
+  "ms": 90330,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90330 мс"
+ },
+ {
+  "name": "Подписка",
+  "slug": "server3",
+  "issue_number": 328,
+  "event_id": "e2026-12-06T06:42:10+00:00-SERVER2",
+  "opened": "2026-12-06T06:42:10+00:00",
+  "resolved": "2026-12-06T06:45:38+00:00",
+  "minutes": 3,
+  "code": 200,
+  "ms": 60667,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90330 мс"
+ },
+ {
+  "name": "Москва",
+  "slug": "server7",
+  "issue_number": 328,
+  "event_id": "e2026-12-06T06:42:10+00:00-SERVER2",
+  "opened": "2026-12-06T06:42:10+00:00",
+  "resolved": "2026-12-06T06:45:37+00:00",
+  "minutes": 3,
+  "code": 22,
+  "ms": 60182,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90330 мс"
+ },
+ {
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "issue_number": 328,
+  "event_id": "e2026-12-06T06:42:10+00:00-SERVER2",
+  "opened": "2026-12-06T06:42:10+00:00",
+  "resolved": "2026-12-06T06:45:40+00:00",
+  "minutes": 4,
+  "code": 0,
+  "ms": 90700,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90330 мс"
+ },
+ {
+  "name": "Служба поддержки",
+  "slug": "server6",
+  "issue_number": 328,
+  "event_id": "e2026-12-06T06:42:10+00:00-SERVER2",
+  "opened": "2026-12-06T06:42:10+00:00",
+  "resolved": "2026-12-06T06:45:38+00:00",
+  "minutes": 3,
+  "code": 0,
+  "ms": 90327,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 90330 мс"
  }
 ]
