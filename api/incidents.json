@@ -24,5 +24,31 @@
    "rkn"
   ],
   "desc": ""
+ },
+ {
+  "issue_number": 331,
+  "opened": "2026-12-07T06:47:01+00:00",
+  "name": "Москва",
+  "slug": "server7",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "Москва — недоступен",
+  "desc": "- Код ошибки: 22\n- Время отклика: 80963 мс",
+  "event_id": "e2026-12-07T06:47:01+00:00-SERVER7",
+  "code": 22,
+  "ms": 80963
+ },
+ {
+  "issue_number": 331,
+  "opened": "2026-12-07T06:47:01+00:00",
+  "name": "Служба поддержки",
+  "slug": "server6",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "Москва — недоступен",
+  "desc": "- Код ошибки: 22\n- Время отклика: 80963 мс",
+  "event_id": "e2026-12-07T06:47:01+00:00-SERVER7",
+  "code": 0,
+  "ms": 90412
  }
 ]
