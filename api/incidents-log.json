@@ -7936,5 +7936,25 @@
   ],
   "title": "Москва — недоступен",
   "desc": "- Код ошибки: 22\n- Время отклика: 80963 мс"
+ },
+ {
+  "name": "База знаний",
+  "slug": "server2",
+  "issue_number": 332,
+  "event_id": "e2026-12-07T16:52:36+00:00-SERVER2",
+  "opened": "2026-12-07T16:52:36+00:00",
+  "resolved": "2026-12-07T16:55:31+00:00",
+  "minutes": 3,
+  "code": 200,
+  "ms": 111132,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 111132 мс"
  }
 ]
