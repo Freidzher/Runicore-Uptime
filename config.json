@@ -18,5 +18,6 @@
   },
   "interval_minutes": 5,
   "history_days": 365,
-  "timeout": 30
+  "timeout": 10,
+  "retries": 3
 }

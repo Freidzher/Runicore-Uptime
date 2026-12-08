@@ -10,7 +10,7 @@ Storage layout:
   api/incidents.json      — open incidents (list; several events per service allowed)
   api/incidents-log.json  — journal of closed incidents
 
-Config: config.json (owner, repo, names, interval_minutes, history_days, timeout).
+Config: config.json (owner, repo, names, interval_minutes, history_days, timeout, retries).
 Secrets come via SECRETS_CONTEXT (Actions) or .env (local).
 Secret format (separator '|', no spaces):
   '[ID|]target[|icon-url]', where target is:
@@ -110,6 +110,10 @@ def discover_sites(config: dict, secrets: dict) -> dict:
     custom = config.get("names", {})
     if not custom:
         raise SystemExit("В config.json не заполнен список names — актуальный список сервисов берётся из него.")
+    # Every service must answer within `timeout` seconds; `retries` is the total
+    # number of checks per run (3 -> up to 3*timeout seconds in the worst case).
+    timeout = max(1, int(config.get("timeout", 10)))
+    retries = max(1, int(config.get("retries", 3)))
     sites = {}
     for key, value in secrets.items():
         if key in SERVICE_KEYS or key.startswith(("GITHUB_", "RUNNER_", "CI")):
@@ -144,7 +148,8 @@ def discover_sites(config: dict, secrets: dict) -> dict:
             "icon_url": icon_url,
             "group": group,
             "is_group": is_group,
-            "timeout": config.get("timeout", 10),
+            "timeout": timeout,
+            "retries": retries,
         }
     return sites
 
@@ -251,21 +256,28 @@ def _single_check(url: str, timeout: int) -> tuple:
         return False, 0
 
 
-def check_site(name: str, url: str, timeout: int = 10) -> dict:
-    """3 попытки проверки: если 2+ успешных — работает, если все 3 неудачные — падение."""
+def check_site(name: str, url: str, timeout: int = 10, retries: int = 3) -> dict:
+    """`retries` проверок по `timeout` секунд каждая: большинство успехов — работает.
+
+    Сервисы опрашиваются параллельно, а повторы внутри одного сервиса идут
+    последовательно: худший случай — retries * timeout секунд (3*10 = 30).
+    Если 2 из 3 ответили, а 1 не ответил — сервис живой.
+    """
+    retries = max(1, int(retries))
+    needed = retries // 2 + 1  # большинство: 2 из 3, 3 из 5, ...
     start = time.monotonic()
     successes = 0
     last_code = 0
-    for attempt in range(3):
+    for _ in range(retries):
         ok, code = _single_check(url, timeout)
         if ok:
             successes += 1
             last_code = code
-        if successes >= 2:
-            break  # Достаточно успехов
-    ok = successes >= 2
+        if successes >= needed:
+            break  # Сервис ответил достаточное число раз, остальные проверки не нужны
+    ok = successes >= needed
     ms = round((time.monotonic() - start) * 1000)
-    print(f"{name}: {'UP' if ok else 'DOWN'} ({last_code}) {ms}ms [x{successes}/3]".encode("utf-8", "replace").decode("utf-8", "replace"))
+    print(f"{name}: {'UP' if ok else 'DOWN'} ({last_code}) {ms}ms [x{successes}/{retries}]".encode("utf-8", "replace").decode("utf-8", "replace"))
     return {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "ok": ok, "code": last_code, "ms": ms}
 
 
@@ -278,22 +290,27 @@ def _single_ssh_check(host: str, timeout: int) -> tuple:
         return False, 0
 
 
-def check_ssh(name: str, host: str, timeout: int = 10) -> dict:
+def check_ssh(name: str, host: str, timeout: int = 10, retries: int = 3) -> dict:
     """Живость машины: TCP-подключение к порту 22 (без авторизации).
-    3 попытки: 2+ успешных — работает, иначе — падение."""
+
+    `retries` проверок по `timeout` секунд; большинство успехов — работает,
+    иначе — падение (2 из 3 ответивших = живой).
+    """
+    retries = max(1, int(retries))
+    needed = retries // 2 + 1
     start = time.monotonic()
     successes = 0
     last_code = 0
-    for attempt in range(3):
+    for _ in range(retries):
         ok, code = _single_ssh_check(host, timeout)
         if ok:
             successes += 1
             last_code = code
-        if successes >= 2:
-            break  # Достаточно успехов
-    ok = successes >= 2
+        if successes >= needed:
+            break
+    ok = successes >= needed
     ms = round((time.monotonic() - start) * 1000)
-    print(f"{name}: {'UP' if ok else 'DOWN'} ({last_code}) {ms}ms [x{successes}/3] [ssh]".encode("utf-8", "replace").decode("utf-8", "replace"))
+    print(f"{name}: {'UP' if ok else 'DOWN'} ({last_code}) {ms}ms [x{successes}/{retries}] [ssh]".encode("utf-8", "replace").decode("utf-8", "replace"))
     return {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "ok": ok, "code": last_code, "ms": ms}
 
 
@@ -1297,15 +1314,17 @@ def main() -> None:
 
     # Ping every service at the same time: sequential checks gave the outages a
     # false "staircase" (each service opened minutes after the previous one).
+    # One worker per service, so each of them gets its own `timeout`-second window
+    # instead of waiting in a queue; the retries of a single service stay sequential.
     # Only the network checks run in parallel; all result processing below keeps
     # the original order and logic.
     def _ping(item):
         key, site = item
         if site["kind"] == "ssh":
-            return key, check_ssh(site["name"], site["url"], site["timeout"])
-        return key, check_site(site["name"], site["url"], site["timeout"])
+            return key, check_ssh(site["name"], site["url"], site["timeout"], site["retries"])
+        return key, check_site(site["name"], site["url"], site["timeout"], site["retries"])
 
-    with ThreadPoolExecutor(max_workers=min(16, max(1, len(sites)))) as pool:
+    with ThreadPoolExecutor(max_workers=max(1, len(sites))) as pool:
         checked = dict(pool.map(_ping, sites.items()))
 
     pending_open = []
