@@ -8156,5 +8156,45 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 25761 мс"
+ },
+ {
+  "name": "1.2 Стокгольм",
+  "slug": "server9",
+  "issue_number": 336,
+  "event_id": "e2026-12-09T17:41:01+00:00-SERVER11",
+  "opened": "2026-12-09T17:40:57+00:00",
+  "resolved": "2026-12-09T17:45:40+00:00",
+  "minutes": 5,
+  "code": 400,
+  "ms": 18488,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "1.2 Стокгольм — недоступен",
+  "desc": "- Код ошибки: 400\n- Время отклика: 18488 мс"
+ },
+ {
+  "name": "2.2 Стокгольм",
+  "slug": "server11",
+  "issue_number": 335,
+  "event_id": "e2026-12-09T17:41:01+00:00-SERVER11",
+  "opened": "2026-12-09T17:41:01+00:00",
+  "resolved": "2026-12-09T17:45:40+00:00",
+  "minutes": 5,
+  "code": 400,
+  "ms": 22528,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "2.2 Стокгольм — недоступен",
+  "desc": "- Код ошибки: 400\n- Время отклика: 22528 мс"
  }
 ]
