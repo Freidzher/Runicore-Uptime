@@ -1,6 +1,6 @@
-status: up
+status: down
 code: 22
-responseTime: 404
-lastUpdated: 2026-12-15T22:10:27+00:00
-startTime: 2026-09-17T09:05:22+00:00
+responseTime: 15408
+lastUpdated: 2026-12-15T22:15:49+00:00
+startTime: 2026-09-17T09:10:27+00:00
 generator: Runicore
