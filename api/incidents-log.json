@@ -8956,5 +8956,25 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 25576 мс"
+ },
+ {
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "issue_number": 345,
+  "event_id": "e2026-12-16T12:05:45+00:00-SERVER1",
+  "opened": "2026-12-16T12:05:45+00:00",
+  "resolved": "2026-12-16T12:10:31+00:00",
+  "minutes": 5,
+  "code": 200,
+  "ms": 21901,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "Сайт-визитка — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 21901 мс"
  }
 ]
