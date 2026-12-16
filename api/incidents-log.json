@@ -8976,5 +8976,105 @@
   ],
   "title": "Сайт-визитка — недоступен",
   "desc": "- Код ошибки: 200\n- Время отклика: 21901 мс"
+ },
+ {
+  "name": "База знаний",
+  "slug": "server2",
+  "issue_number": 346,
+  "event_id": "e2026-12-16T17:11:00+00:00-SERVER2",
+  "opened": "2026-12-16T17:11:00+00:00",
+  "resolved": "2026-12-16T17:15:32+00:00",
+  "minutes": 5,
+  "code": 0,
+  "ms": 25228,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 25228 мс"
+ },
+ {
+  "name": "Подписка",
+  "slug": "server3",
+  "issue_number": 346,
+  "event_id": "e2026-12-16T17:11:00+00:00-SERVER2",
+  "opened": "2026-12-16T17:11:00+00:00",
+  "resolved": "2026-12-16T17:15:30+00:00",
+  "minutes": 4,
+  "code": 200,
+  "ms": 20868,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 25228 мс"
+ },
+ {
+  "name": "Москва",
+  "slug": "server7",
+  "issue_number": 346,
+  "event_id": "e2026-12-16T17:11:00+00:00-SERVER2",
+  "opened": "2026-12-16T17:11:00+00:00",
+  "resolved": "2026-12-16T17:15:29+00:00",
+  "minutes": 4,
+  "code": 22,
+  "ms": 20211,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 25228 мс"
+ },
+ {
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "issue_number": 346,
+  "event_id": "e2026-12-16T17:11:00+00:00-SERVER2",
+  "opened": "2026-12-16T17:11:00+00:00",
+  "resolved": "2026-12-16T17:15:33+00:00",
+  "minutes": 5,
+  "code": 200,
+  "ms": 23459,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 25228 мс"
+ },
+ {
+  "name": "Служба поддержки",
+  "slug": "server6",
+  "issue_number": 346,
+  "event_id": "e2026-12-16T17:11:00+00:00-SERVER2",
+  "opened": "2026-12-16T17:11:00+00:00",
+  "resolved": "2026-12-16T17:15:30+00:00",
+  "minutes": 4,
+  "code": 0,
+  "ms": 25271,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 25228 мс"
  }
 ]
