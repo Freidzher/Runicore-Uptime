@@ -9176,5 +9176,85 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 25220 мс"
+ },
+ {
+  "name": "База знаний",
+  "slug": "server2",
+  "issue_number": 348,
+  "event_id": "e2026-12-17T05:55:57+00:00-SERVER2",
+  "opened": "2026-12-17T05:55:57+00:00",
+  "resolved": "2026-12-17T06:00:50+00:00",
+  "minutes": 5,
+  "code": 0,
+  "ms": 26225,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 26225 мс"
+ },
+ {
+  "name": "Москва",
+  "slug": "server7",
+  "issue_number": 348,
+  "event_id": "e2026-12-17T05:55:57+00:00-SERVER2",
+  "opened": "2026-12-17T05:55:57+00:00",
+  "resolved": "2026-12-17T06:00:48+00:00",
+  "minutes": 5,
+  "code": 0,
+  "ms": 25025,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 26225 мс"
+ },
+ {
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "issue_number": 348,
+  "event_id": "e2026-12-17T05:55:57+00:00-SERVER2",
+  "opened": "2026-12-17T05:55:57+00:00",
+  "resolved": "2026-12-17T06:00:50+00:00",
+  "minutes": 5,
+  "code": 0,
+  "ms": 25665,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 26225 мс"
+ },
+ {
+  "name": "Служба поддержки",
+  "slug": "server6",
+  "issue_number": 348,
+  "event_id": "e2026-12-17T05:55:57+00:00-SERVER2",
+  "opened": "2026-12-17T05:55:57+00:00",
+  "resolved": "2026-12-17T06:00:49+00:00",
+  "minutes": 5,
+  "code": 200,
+  "ms": 16423,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 26225 мс"
  }
 ]
