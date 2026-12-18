@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
  "label": "response time 30d",
- "message": "404 ms",
+ "message": "405 ms",
  "color": "green"
 }
