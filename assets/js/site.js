@@ -304,7 +304,10 @@
 
   // Re-check wrapping once web fonts are loaded (metrics change after render).
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => { enforceCompact(activeEl); enforceCompact(pastEl); });
+    document.fonts.ready.then(() => {
+      enforceCompact(document.getElementById('activeIncidents'));
+      enforceCompact(pastEl);
+    });
   }
 
   await load();
