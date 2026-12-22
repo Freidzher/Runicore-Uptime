@@ -6,10 +6,13 @@
   const incEl = document.getElementById('incidents');
   const pastEl = document.getElementById('past');
   const pastPagerEl = document.getElementById('pastPager');
-  const { EMOJI_RE, setFooterYear, fetchJson, renderPager, groupByIssue, renderEventGroup, enforceCompact, dataTimestamp, renderUpdated } = window.Runicore;
+  const pastCalEl = document.getElementById('pastCalendar');
+  const { EMOJI_RE, setFooterYear, fetchJson, renderPager, groupByIssue, renderEventGroup, enforceCompact, dataTimestamp, renderUpdated, mskDayKey, createPastCalendar } = window.Runicore;
 
   const PAST_PAGE_SIZE = 10;
+  let allPastList = [];
   let allPastGroups = [];
+  let pastCal = null;
   let pastPage = 1;
   let commentsByIssue = {};
   let sumBySlug = {};
@@ -128,12 +131,41 @@
     // Past events ordered by issue number (issue number = creation order).
     const pastList = (log || []).filter((i) => !i.hidden && !activeNums.has(i.issue_number))
       .sort((a, b) => (b.issue_number || 0) - (a.issue_number || 0));
-    allPastGroups = groupByIssue(pastList, sumBySlug)
+    allPastList = pastList;
+    const pastTitleEl = document.getElementById('pastTitle');
+    if (!pastCal && pastCalEl) {
+      pastCal = createPastCalendar({
+        mount: pastCalEl,
+        onChange: () => applyPastFilter(true),
+      });
+    }
+    if (pastCal) pastCal.setEvents(allPastList);
+    const hasPast = allPastList.length > 0;
+    if (pastCalEl) pastCalEl.style.display = hasPast ? '' : 'none';
+    pastTitleEl.style.display = hasPast ? '' : 'none';
+    if (hasPast) {
+      applyPastFilter(false);
+    } else {
+      allPastGroups = [];
+      pastEl.innerHTML = '';
+      pastPagerEl.style.display = 'none';
+    }
+  }
+
+  // Keep past events whose start day (MSK) falls inside the calendar range.
+  function applyPastFilter(resetPage) {
+    const f = pastCal ? pastCal.getFilter() : null;
+    const list = (f && f.from)
+      ? allPastList.filter((e) => {
+        const day = mskDayKey(e.opened);
+        return day >= f.from && day <= f.to;
+      })
+      : allPastList;
+    allPastGroups = groupByIssue(list, sumBySlug)
       .sort((a, b) => ((b.main.issue_number || 0) - (a.main.issue_number || 0)));
     const pastTitleEl = document.getElementById('pastTitle');
-    const incCount = pastList.length;
-    pastTitleEl.textContent = '✅ Прошлые события' + (incCount ? ' (' + incCount + ')' : '');
-    pastTitleEl.style.display = allPastGroups.length ? '' : 'none';
+    if (pastTitleEl) pastTitleEl.textContent = '✅ Прошлые события (' + list.length + ')';
+    if (resetPage) pastPage = 1;
     renderPast();
   }
 
@@ -144,10 +176,17 @@
     if (pastPage < 1) pastPage = 1;
     const start = (pastPage - 1) * PAST_PAGE_SIZE;
     pastEl.innerHTML = '';
-    for (const g of allPastGroups.slice(start, start + PAST_PAGE_SIZE)) {
-      renderEventGroup(pastEl, g, false, sumBySlug, commentsByIssue);
+    if (!allPastGroups.length) {
+      const empty = document.createElement('div');
+      empty.className = 'past-empty';
+      empty.textContent = 'За выбранный период событий нет';
+      pastEl.appendChild(empty);
+    } else {
+      for (const g of allPastGroups.slice(start, start + PAST_PAGE_SIZE)) {
+        renderEventGroup(pastEl, g, false, sumBySlug, commentsByIssue);
+      }
+      enforceCompact(pastEl);
     }
-    enforceCompact(pastEl);
     renderPager(pastPagerEl, total, pastPage, (p) => { pastPage = p; renderPast(); });
   }
 

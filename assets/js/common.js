@@ -362,11 +362,327 @@ window.Runicore = (function () {
     el.appendChild(document.createTextNode('Обновлено: ' + fmtTs(ts) + ' МСК'));
   }
 
+  // ---------- Past events calendar filter (index + service pages) ----------
+  const MSK_TZ = 'Europe/Moscow';
+  const mskDayFmt = new Intl.DateTimeFormat('en-CA', {
+    timeZone: MSK_TZ, year: 'numeric', month: '2-digit', day: '2-digit',
+  });
+  // Calendar day key (YYYY-MM-DD) in Moscow time — matches the timestamps on cards.
+  function mskDayKey(value) {
+    const d = value instanceof Date ? value : new Date(value);
+    if (isNaN(d.getTime())) return '';
+    const parts = mskDayFmt.formatToParts(d);
+    let y = '', m = '', day = '';
+    for (const p of parts) {
+      if (p.type === 'year') y = p.value;
+      else if (p.type === 'month') m = p.value;
+      else if (p.type === 'day') day = p.value;
+    }
+    return y + '-' + m + '-' + day;
+  }
+  function dayUtc(key) {
+    const p = key.split('-').map(Number);
+    return new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+  }
+  function addDays(key, n) {
+    const d = dayUtc(key);
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function mondayOffset(key) {
+    return (dayUtc(key).getUTCDay() + 6) % 7; // 0 = Monday
+  }
+  function weekRange(key) {
+    const from = addDays(key, -mondayOffset(key));
+    return { from, to: addDays(from, 6) };
+  }
+  function daysInMonth(y, m) {
+    return new Date(Date.UTC(y, m, 0)).getUTCDate();
+  }
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function monthRange(y, m) {
+    const mm = pad2(m);
+    return { from: y + '-' + mm + '-01', to: y + '-' + mm + '-' + pad2(daysInMonth(y, m)) };
+  }
+  const MONTHS_RU = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+  const MONTHS_SHORT_RU = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
+  const CAL_LABELS = ['incident', 'maintenance', 'rkn', 'annulled'];
+  // Dot labels of an event: its labels (multiple dots possible), else its mode.
+  function eventLabels(e) {
+    const list = Array.isArray(e.labels) ? e.labels : [];
+    const known = CAL_LABELS.filter((l) => list.includes(l));
+    if (known.length) return known;
+    const mode = modeOf(e, e.maintenance);
+    return CAL_LABELS.includes(mode) ? [mode] : ['incident'];
+  }
+
+  // Calendar filter for "✅ Прошлые события": month grid with per-day label dots,
+  // month picker, and range modes: day / week (default) / month / all.
+  // onChange({mode, from, to}) fires on user actions; from/to are MSK day keys
+  // (inclusive) or null for "all". The page filters its past list by event day.
+  function createPastCalendar(opts) {
+    const mount = opts && opts.mount;
+    if (!mount) return null;
+    const onChange = (opts && opts.onChange) || function () {};
+    let events = [];
+    let dayLabels = new Map();
+    let dayCounts = new Map();
+    let earliestDay = null;
+    let mode = (opts && opts.defaultMode) || 'week';
+    const initialToday = mskDayKey(Date.now());
+    let selectedDay = initialToday;
+    let viewYear = Number(initialToday.slice(0, 4));
+    let viewMonth = Number(initialToday.slice(5, 7));
+    let popOpen = false;
+    let popYear = viewYear;
+
+    mount.innerHTML = '';
+    const root = document.createElement('div');
+    root.className = 'past-cal';
+    const head = document.createElement('div');
+    head.className = 'cal-head';
+    const monthWrap = document.createElement('div');
+    monthWrap.className = 'cal-month-wrap';
+    const monthBtn = document.createElement('button');
+    monthBtn.type = 'button';
+    monthBtn.className = 'cal-month-btn';
+    monthBtn.setAttribute('aria-haspopup', 'true');
+    monthBtn.setAttribute('aria-expanded', 'false');
+    const chev = document.createElement('span');
+    chev.className = 'cal-chev';
+    const monthLabel = document.createElement('span');
+    monthLabel.className = 'cal-month-label';
+    monthBtn.append(chev, monthLabel);
+    const pop = document.createElement('div');
+    pop.className = 'cal-month-pop';
+    pop.hidden = true;
+    monthWrap.append(monthBtn, pop);
+
+    const modesEl = document.createElement('div');
+    modesEl.className = 'cal-modes';
+    const MODE_BUTTONS = [['day', 'день'], ['week', 'неделя'], ['month', 'месяц'], ['all', 'все']];
+    const modeBtnMap = {};
+    for (const [m, label] of MODE_BUTTONS) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.mode = m;
+      b.textContent = label;
+      b.addEventListener('click', () => setMode(m));
+      modesEl.appendChild(b);
+      modeBtnMap[m] = b;
+    }
+    head.append(monthWrap, modesEl);
+
+    const weekdays = document.createElement('div');
+    weekdays.className = 'cal-weekdays';
+    for (const w of ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС']) {
+      const s = document.createElement('span');
+      s.textContent = w;
+      weekdays.appendChild(s);
+    }
+    const grid = document.createElement('div');
+    grid.className = 'cal-grid';
+    root.append(head, weekdays, grid);
+    mount.appendChild(root);
+
+    function todayKey() { return mskDayKey(Date.now()); }
+    function currentRange() {
+      if (mode === 'all') return null;
+      if (mode === 'day') return { from: selectedDay, to: selectedDay };
+      if (mode === 'week') return weekRange(selectedDay);
+      if (mode === 'month') return monthRange(viewYear, viewMonth);
+      return null;
+    }
+    function getFilter() {
+      const r = currentRange();
+      return { mode: mode, from: r ? r.from : null, to: r ? r.to : null };
+    }
+    function emit() { onChange(getFilter()); }
+
+    function bounds() {
+      const today = todayKey();
+      const minY = earliestDay ? Number(earliestDay.slice(0, 4)) : Number(today.slice(0, 4));
+      const minM = earliestDay ? Number(earliestDay.slice(5, 7)) : Number(today.slice(5, 7));
+      return { minY: minY, minM: minM, maxY: Number(today.slice(0, 4)), maxM: Number(today.slice(5, 7)) };
+    }
+    function ymValue(y, m) { return y * 12 + (m - 1); }
+
+    function renderPopover() {
+      pop.innerHTML = '';
+      const b = bounds();
+      const yRow = document.createElement('div');
+      yRow.className = 'cal-year-row';
+      const prevY = document.createElement('button');
+      prevY.type = 'button';
+      prevY.textContent = '‹';
+      prevY.setAttribute('aria-label', 'Предыдущий год');
+      prevY.disabled = popYear <= b.minY;
+      prevY.addEventListener('click', () => { popYear -= 1; renderPopover(); });
+      const yLabel = document.createElement('span');
+      yLabel.textContent = String(popYear);
+      const nextY = document.createElement('button');
+      nextY.type = 'button';
+      nextY.textContent = '›';
+      nextY.setAttribute('aria-label', 'Следующий год');
+      nextY.disabled = popYear >= b.maxY;
+      nextY.addEventListener('click', () => { popYear += 1; renderPopover(); });
+      yRow.append(prevY, yLabel, nextY);
+      const monthsEl = document.createElement('div');
+      monthsEl.className = 'cal-months';
+      for (let m = 1; m <= 12; m++) {
+        const mb = document.createElement('button');
+        mb.type = 'button';
+        mb.textContent = MONTHS_SHORT_RU[m - 1];
+        const v = ymValue(popYear, m);
+        mb.disabled = v < ymValue(b.minY, b.minM) || v > ymValue(b.maxY, b.maxM);
+        if (popYear === viewYear && m === viewMonth) mb.classList.add('active');
+        mb.addEventListener('click', () => {
+          viewYear = popYear;
+          viewMonth = m;
+          popOpen = false;
+          renderAll();
+          if (mode === 'month') emit();
+        });
+        monthsEl.appendChild(mb);
+      }
+      pop.append(yRow, monthsEl);
+    }
+
+    function renderHeader() {
+      monthLabel.textContent = MONTHS_RU[viewMonth - 1] + ' ' + viewYear;
+      for (const [m] of MODE_BUTTONS) {
+        modeBtnMap[m].classList.toggle('active', m === mode);
+      }
+      monthBtn.classList.toggle('open', popOpen);
+      monthBtn.setAttribute('aria-expanded', popOpen ? 'true' : 'false');
+      pop.hidden = !popOpen;
+      if (popOpen) renderPopover();
+    }
+
+    function renderGrid() {
+      grid.innerHTML = '';
+      const firstKey = viewYear + '-' + pad2(viewMonth) + '-01';
+      const lead = mondayOffset(firstKey);
+      const total = daysInMonth(viewYear, viewMonth);
+      const today = todayKey();
+      const r = currentRange();
+      for (let i = 0; i < lead; i++) {
+        const blank = document.createElement('div');
+        blank.className = 'cal-day blank';
+        grid.appendChild(blank);
+      }
+      for (let d = 1; d <= total; d++) {
+        const key = viewYear + '-' + pad2(viewMonth) + '-' + pad2(d);
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'cal-day';
+        cell.dataset.day = key;
+        if (key === today) cell.classList.add('today');
+        if (key > today) { cell.classList.add('future'); cell.disabled = true; }
+        if (earliestDay && key < earliestDay) cell.classList.add('nodata');
+        if (mode === 'day' && key === selectedDay) cell.classList.add('selected');
+        if ((mode === 'week' || mode === 'month') && r && key >= r.from && key <= r.to) cell.classList.add('in-range');
+        const num = document.createElement('span');
+        num.className = 'cal-num';
+        num.textContent = String(d);
+        const dots = document.createElement('span');
+        dots.className = 'cal-dots';
+        if (key <= today && (!earliestDay || key >= earliestDay)) {
+          const labels = dayLabels.get(key);
+          if (labels && labels.size) {
+            for (const lb of CAL_LABELS) {
+              if (!labels.has(lb)) continue;
+              const dot = document.createElement('span');
+              dot.className = 'cal-dot lb-' + lb;
+              dots.appendChild(dot);
+            }
+          } else {
+            const dot = document.createElement('span');
+            dot.className = 'cal-dot ok';
+            dots.appendChild(dot);
+          }
+        }
+        const cnt = dayCounts.get(key) || 0;
+        const titleDate = pad2(d) + '.' + pad2(viewMonth) + '.' + viewYear;
+        cell.title = titleDate + ' — ' + (cnt ? ('событий: ' + cnt) : 'нет событий');
+        cell.setAttribute('aria-label', cell.title);
+        if (!cell.disabled) {
+          cell.addEventListener('click', () => {
+            selectedDay = key;
+            mode = 'day';
+            renderAll();
+            emit();
+          });
+        }
+        cell.append(num, dots);
+        grid.appendChild(cell);
+      }
+      while (grid.children.length % 7 !== 0) {
+        const blank = document.createElement('div');
+        blank.className = 'cal-day blank';
+        grid.appendChild(blank);
+      }
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderGrid();
+    }
+
+    function setMode(m) {
+      if (m === 'day' || m === 'week') {
+        selectedDay = todayKey();
+        viewYear = Number(selectedDay.slice(0, 4));
+        viewMonth = Number(selectedDay.slice(5, 7));
+      }
+      mode = m;
+      popOpen = false;
+      renderAll();
+      emit();
+    }
+
+    monthBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      popOpen = !popOpen;
+      popYear = viewYear;
+      renderHeader();
+    });
+    pop.addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('click', () => {
+      if (popOpen) { popOpen = false; renderHeader(); }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && popOpen) { popOpen = false; renderHeader(); }
+    });
+
+    renderAll();
+
+    return {
+      getFilter: getFilter,
+      setEvents: function (list) {
+        events = list || [];
+        dayLabels = new Map();
+        dayCounts = new Map();
+        earliestDay = null;
+        for (const e of events) {
+          const key = mskDayKey(e.opened);
+          if (!key) continue;
+          if (!earliestDay || key < earliestDay) earliestDay = key;
+          if (!dayLabels.has(key)) dayLabels.set(key, new Set());
+          const set = dayLabels.get(key);
+          for (const lb of eventLabels(e)) set.add(lb);
+          dayCounts.set(key, (dayCounts.get(key) || 0) + 1);
+        }
+        renderAll();
+      },
+    };
+  }
+
   // Short mode label shown as a badge before the service name.
   const LABEL_SHORT = { rkn: 'РКН', incident: 'Сбой', maintenance: 'Техработы', annulled: 'Аннул.', hidden: 'Скрыто' };
   function labelPrefix(mode) {
     return LABEL_SHORT[mode] || (mode ? mode[0].toUpperCase() + mode.slice(1) : 'Сбой');
   }
 
-  return { EMOJI_RE, esc, fmtTs, pluralMin, fmtDuration, modeOf, statusText, liveMinutes, labelPrefix, incidentCard, eventIconHtml, groupByIssue, renderEventGroup, enforceCompact, setFooterYear, fetchJson, renderPager, dataTimestamp, renderUpdated };
+  return { EMOJI_RE, esc, fmtTs, pluralMin, fmtDuration, modeOf, statusText, liveMinutes, labelPrefix, incidentCard, eventIconHtml, groupByIssue, renderEventGroup, enforceCompact, setFooterYear, fetchJson, renderPager, dataTimestamp, renderUpdated, mskDayKey, createPastCalendar };
 })();
