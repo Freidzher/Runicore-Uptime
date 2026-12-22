@@ -9287,11 +9287,12 @@
   "minutes": 4,
   "code": 200,
   "ms": 22488,
-  "maintenance": false,
-  "mode": "incident",
+  "maintenance": true,
+  "mode": "maintenance",
   "annulled": false,
   "hidden": false,
   "labels": [
+   "maintenance",
    "incident"
   ],
   "title": "База знаний — недоступен",
@@ -9307,11 +9308,12 @@
   "minutes": 4,
   "code": 200,
   "ms": 20724,
-  "maintenance": false,
-  "mode": "incident",
+  "maintenance": true,
+  "mode": "maintenance",
   "annulled": false,
   "hidden": false,
   "labels": [
+   "maintenance",
    "incident"
   ],
   "title": "База знаний — недоступен",
@@ -9327,11 +9329,12 @@
   "minutes": 4,
   "code": 0,
   "ms": 25026,
-  "maintenance": false,
-  "mode": "incident",
+  "maintenance": true,
+  "mode": "maintenance",
   "annulled": false,
   "hidden": false,
   "labels": [
+   "maintenance",
    "incident"
   ],
   "title": "База знаний — недоступен",
@@ -9347,11 +9350,12 @@
   "minutes": 4,
   "code": 200,
   "ms": 21335,
-  "maintenance": false,
-  "mode": "incident",
+  "maintenance": true,
+  "mode": "maintenance",
   "annulled": false,
   "hidden": false,
   "labels": [
+   "maintenance",
    "incident"
   ],
   "title": "База знаний — недоступен",
@@ -9367,11 +9371,12 @@
   "minutes": 4,
   "code": 200,
   "ms": 20686,
-  "maintenance": false,
-  "mode": "incident",
+  "maintenance": true,
+  "mode": "maintenance",
   "annulled": false,
   "hidden": false,
   "labels": [
+   "maintenance",
    "incident"
   ],
   "title": "База знаний — недоступен",
