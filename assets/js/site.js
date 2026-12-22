@@ -55,9 +55,15 @@
     });
   }
 
-  function modeRow(label, color) {
+  function modeRow(label, color, countText) {
     return '<div class="ct-row"><span class="ct-ind"><span class="ct-dot" style="background:' + color + '"></span></span>' +
-      '<span class="ct-txt" style="color:' + color + '">' + esc(label) + '</span></div>';
+      '<span class="ct-txt" style="color:' + color + '">' + esc(label) + (countText ? ': ' + esc(countText) : '') + '</span></div>';
+  }
+
+  function statRow(label, value) {
+    return '<div class="ct-row"><span class="ct-ind"></span>' +
+      '<span class="ct-txt" style="color:var(--muted)">' + esc(label) + ': ' +
+      '<span style="color:var(--text)">' + esc(value) + '</span></span></div>';
   }
 
   // Tooltip markup for one exact point: time, ping (status square), event mode, status.
@@ -78,25 +84,24 @@
 
   // Tooltip markup for an aggregated bucket (dense ranges): covers the whole
   // interval, so every check is represented even when points are compressed.
+  // Every label shows how many checks of the bucket it covers (k/total).
   function tipBucketHtml(b) {
+    const total = String(b.count);
     const ok = b.ok;
     const stColor = ok ? '#2ecc71' : '#ff4f6d';
     let h = '<div class="ct-time">' + esc(fmtTipTs(b.t0)) + ' – ' + esc(fmtTipTs(b.t1)) + '</div>';
     h += '<div class="ct-row"><span class="ct-ind"><span class="ct-sq" style="background:' + stColor + '"></span></span>' +
       '<span class="ct-txt">Среднее: ' + esc(String(b.avgMs)) + ' мс</span></div>';
-    h += '<div class="ct-row"><span class="ct-ind"></span>' +
-      '<span class="ct-txt" style="color:var(--muted)">Мин–макс: ' + esc(String(b.minMs)) + '–' + esc(String(b.maxMs)) + ' мс</span></div>';
-    h += '<div class="ct-row"><span class="ct-ind"></span>' +
-      '<span class="ct-txt" style="color:var(--muted)">Точек: ' + esc(String(b.count)) + '</span></div>';
+    h += statRow('Мин', String(b.minMs) + ' мс');
+    h += statRow('Макс', String(b.maxMs) + ' мс');
+    if (b.maintCount) h += modeRow('Техработы', '#f1c40f', b.maintCount + '/' + total);
+    if (b.rknCount) h += modeRow('Ограничено РКН', '#37b6ff', b.rknCount + '/' + total);
+    if (b.annulledCount) h += modeRow('Аннулировано', '#8a9b8f', b.annulledCount + '/' + total);
     if (b.down > 0) {
-      h += '<div class="ct-row"><span class="ct-ind"><span class="ct-dot" style="background:#ff4f6d"></span></span>' +
-        '<span class="ct-txt" style="color:#ff4f6d">Сбоев: ' + esc(String(b.down)) + ' из ' + esc(String(b.count)) + '</span></div>';
+      h += modeRow('Сбой', '#ff4f6d', b.down + '/' + total);
+    } else {
+      h += modeRow('Работает', '#2ecc71', total + '/' + total);
     }
-    if (b.maint) h += modeRow('Техработы', '#f1c40f');
-    if (b.rkn) h += modeRow('Ограничено РКН', '#37b6ff');
-    if (b.annulled) h += modeRow('Аннулировано', '#8a9b8f');
-    h += '<div class="ct-row"><span class="ct-ind"><span class="ct-dot" style="background:' + stColor + '"></span></span>' +
-      '<span class="ct-txt" style="color:' + stColor + '">' + (ok ? 'Работает' : 'Сбой') + '</span></div>';
     return h;
   }
 
@@ -138,19 +143,22 @@
         buckets.push({
           t: p.t, t0: p.t, t1: p.t, y: p.ms, avgMs: p.ms, minMs: p.ms, maxMs: p.ms,
           count: 1, down: p.ok ? 0 : 1, ok: p.ok,
-          maint: !!p.maint, rkn: !!p.rkn, annulled: !!p.annulled, single: p,
+          maint: !!p.maint, rkn: !!p.rkn, annulled: !!p.annulled,
+          maintCount: p.maint ? 1 : 0, rknCount: p.rkn ? 1 : 0, annulledCount: p.annulled ? 1 : 0,
+          single: p,
         });
         continue;
       }
-      let sum = 0, min = Infinity, max = 0, down = 0, maint = false, rkn = false, annulled = false;
+      let sum = 0, min = Infinity, max = 0, down = 0;
+      let maintCount = 0, rknCount = 0, annulledCount = 0;
       for (const p of arr) {
         sum += p.ms;
         if (p.ms < min) min = p.ms;
         if (p.ms > max) max = p.ms;
         if (!p.ok) down++;
-        if (p.maint) maint = true;
-        if (p.rkn) rkn = true;
-        if (p.annulled) annulled = true;
+        if (p.maint) maintCount++;
+        if (p.rkn) rknCount++;
+        if (p.annulled) annulledCount++;
       }
       const avg = Math.round(sum / arr.length);
       buckets.push({
@@ -159,7 +167,9 @@
         y: down ? max : avg,
         avgMs: avg, minMs: min, maxMs: max,
         count: arr.length, down, ok: down === 0,
-        maint: maint, rkn: rkn, annulled: annulled, single: null,
+        maint: maintCount > 0, rkn: rknCount > 0, annulled: annulledCount > 0,
+        maintCount: maintCount, rknCount: rknCount, annulledCount: annulledCount,
+        single: null,
       });
     }
     return buckets;
@@ -286,6 +296,7 @@
         scales: {
           x: {
             type: 'linear',
+            bounds: 'data',
             ticks: {
               color: 'rgba(255,255,255,0.4)', maxTicksLimit: 8,
               callback: (v) => fmtAxisTime(v, range),
