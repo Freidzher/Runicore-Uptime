@@ -715,7 +715,8 @@ def sync_incidents(incidents: dict, repo: str, sites: dict = None) -> None:
       - открытый issue с лейблом maintenance и ключами сервисов в заголовке
         ('SERVER1 - Обновление', 'SERVER1,SERVER3 Обновление') -> техработы
         на этих сервисах (статус жёлтый, maint-точки на графике), без падения.
-      При закрытии issue в журнал идут реальные opened/resolved."""
+      При закрытии issue в журнал идут реальные opened/resolved.
+    Возвращает {номер issue: число комментариев} для sync_issue_comments."""
     # All open issues (paginated): otherwise only the first 100 are synced
     issues = []
     page = 1
@@ -726,6 +727,8 @@ def sync_incidents(incidents: dict, repo: str, sites: dict = None) -> None:
             break
         page += 1
     by_num = {i["number"]: i for i in issues if "pull_request" not in i}
+    # Live comment counters (used by sync_issue_comments to catch deletions)
+    comment_counts = {n: int(i.get("comments") or 0) for n, i in by_num.items()}
     changed = False
 
     # 1. Maintenance/annulled/hidden events from issue labels
@@ -819,6 +822,7 @@ def sync_incidents(incidents: dict, repo: str, sites: dict = None) -> None:
                 changed = True
     if changed:
         write_json(API_DIR / "incidents.json", incidents)
+    return comment_counts
 
 
 # ---------- Closed issues and comments ----------
@@ -846,7 +850,8 @@ def sync_closed_incidents(repo: str, sites: dict = None) -> None:
     Релевантный issue: есть служебный лейбл (incident/maintenance/annulled/hidden),
     или в заголовке ключ сервиса, или номер уже есть в журнале.
     The log is deduplicated by (issue_number, slug) and sorted by opened;
-    the full history is kept (no cap)."""
+    the full history is kept (no cap).
+    Возвращает {номер issue: число комментариев} для sync_issue_comments."""
     sites = sites or {}
     our_labels = {"incident", "maintenance", "annulled", "hidden", "rkn"}
 
@@ -873,10 +878,14 @@ def sync_closed_incidents(repo: str, sites: dict = None) -> None:
         log_by_num.setdefault(e.get("issue_number"), []).append(e)
 
     changed = False
+    comment_counts = {}
     for issue in issues:
         if "pull_request" in issue:
             continue
         num = issue.get("number")
+        if num is None:
+            continue
+        comment_counts[num] = int(issue.get("comments") or 0)
         if num in merged_nums:
             continue
         labels = {l["name"] for l in issue.get("labels", [])}
@@ -972,14 +981,18 @@ def sync_closed_incidents(repo: str, sites: dict = None) -> None:
     if changed:
         # Dedupe by (issue_number, slug), sort by opened; keep the full history
         _write_log(load_log())
+    return comment_counts
 
 
-def fetch_issue_comments(repo: str, num: int) -> list:
-    """Комментарии issue (с пагинацией, до 2 страниц)."""
+def fetch_issue_comments(repo: str, num: int):
+    """Комментарии issue (с пагинацией, до 2 страниц).
+    None — запрос не удался (кэш в этом случае трогать нельзя)."""
     comments = []
     page = 1
     while page <= 2:
-        batch = gh_api(f"/repos/{repo}/issues/{num}/comments?per_page=100&page={page}") or []
+        batch = gh_api(f"/repos/{repo}/issues/{num}/comments?per_page=100&page={page}")
+        if batch is None:
+            return None
         comments.extend(batch)
         if len(batch) < 100:
             break
@@ -1016,32 +1029,38 @@ def _iso_dt(s: str):
 
 
 # Max issues with comments fetched per run (API budget)
-COMMENTS_BUDGET = 20
+COMMENTS_BUDGET = 30
 # Force-refresh comments after N days (safety net for deletions)
 COMMENTS_STALE_DAYS = 7
 
 
-def sync_issue_comments(repo: str, incidents: dict, budget: int = COMMENTS_BUDGET) -> None:
+def sync_issue_comments(repo: str, incidents: dict, issue_counts: dict = None,
+                        budget: int = COMMENTS_BUDGET) -> None:
     """Собирает пользовательские комментарии Issues в api/issue-comments.json.
 
     Coverage: ALL issues in the log (full history) + active events.
     Инкрементальность (экономия лимита GitHub API):
       1) один запрос — лента последних обновлённых комментариев репозитория
-         (sort=updated) — ловит и новые комментарии, и ПРАВКИ старых записей;
-      2) комментарии перезапрашиваются только у «горячих» issue (есть в ленте
-         после прошлой синхронизации), у новых и у не обновлявшихся > 7 дней;
-      3) остальные берутся из кэша api/issue-comments.json без запросов;
-      4) не более `budget` запросов на issue за прогон — хвост догружается
+         (sort=updated) — ловит новые комментарии и ПРАВКИ старых записей;
+      2) удаление в ленту не попадает (удалённой записи в ней просто нет),
+         поэтому живой счётчик комментариев issue (issue_counts из списков
+         issues, которые sync_incidents/sync_closed_incidents и так загружают
+         каждый прогон) сверяется с сохранённым в meta: расхождение делает
+         issue «горячим» и комментарии перезапрашиваются;
+      3) комментарии перезапрашиваются у «горячих» issue, у новых, у не
+         обновлявшихся > 7 дней и у старых записей кэша без счётчика;
+      4) остальные берутся из кэша api/issue-comments.json без запросов;
+      5) не более `budget` запросов на issue за прогон — хвост догружается
          в следующих прогонах (монитор ходит каждые 5 минут).
-    Служебное состояние (время синхронизации по каждому issue + лента) —
-    в api/issue-comments-meta.json.
+    Служебное состояние (время синхронизации и число комментариев по каждому
+    issue) — в api/issue-comments-meta.json.
     Формат api/issue-comments.json: { "<issue_number>": [ {author, login, body,
     created_at, updated_at}, ... ] } — его читает фронтенд (app.js/incident.js/site.js).
     """
+    issue_counts = issue_counts or {}
     prev = load_json(API_DIR / "issue-comments.json", {}) or {}
     meta = load_json(API_DIR / "issue-comments-meta.json", {}) or {}
     issues_meta = meta.get("issues", {}) or {}
-    feed_at = meta.get("feed_at", "")
     now = datetime.now(timezone.utc)
 
     # Target issues: active ones + every log entry
@@ -1055,20 +1074,29 @@ def sync_issue_comments(repo: str, incidents: dict, budget: int = COMMENTS_BUDGE
         if n:
             nums.add(int(n))
 
-    # 1) Feed of recently updated comments (1 request): which issues are hot
-    # Capture the timestamp BEFORE the request: an edit made during the run
-    # lands in the next one (its updated_at will exceed feed_ts)
-    feed_ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    # 1) Feed of recently updated comments (1 request): which issues are hot.
+    # A comment is new/edited for us only if its updated_at is newer than the
+    # last sync of its issue (works even when meta has no previous feed state).
     hot = set()
     feed = gh_api(f"/repos/{repo}/issues/comments?sort=updated&direction=desc&per_page=100")
-    feed_ok = feed is not None
     for c in (feed or []):
-        upd = c.get("updated_at") or ""
-        if feed_at and upd and upd <= feed_at:
-            continue  # уже обработано в прошлый раз
         num = _issue_num_from_url(c.get("issue_url", ""))
-        if num:
-            hot.add(num)
+        if not num:
+            continue
+        upd = _iso_dt(c.get("updated_at") or "")
+        synced = _iso_dt((issues_meta.get(str(num)) or {}).get("synced"))
+        if upd and synced and upd <= synced:
+            continue  # этот комментарий уже попал в кэш при последней синхронизации
+        hot.add(num)
+
+    # Deleted comments vanish from the feed, so catch them by the live counter:
+    # the number of comments on the issue must match the one saved at the last
+    # sync, otherwise the cached list is stale (comment added/deleted).
+    for n in nums:
+        live = issue_counts.get(n)
+        stored = (issues_meta.get(str(n)) or {}).get("comments")
+        if live is not None and stored is not None and int(live) != int(stored):
+            hot.add(n)
 
     # 2) What needs a refresh: hot, new and long-untouched issues
     pending = []
@@ -1077,12 +1105,19 @@ def sync_issue_comments(repo: str, incidents: dict, budget: int = COMMENTS_BUDGE
         m = issues_meta.get(key, {}) or {}
         cached = key in prev
         synced = _iso_dt(m.get("synced"))
-        stale = (not synced) or (now - synced).days >= COMMENTS_STALE_DAYS
-        if cached and n not in hot and not stale:
+        # Issues without comments have no entry in prev, but meta knows they
+        # were already checked — otherwise they'd be re-fetched every run and
+        # clog the budget forever.
+        known = cached or synced is not None
+        # Old meta entries without a comment counter: refresh once to get a
+        # baseline for the deletion check (only matters when comments are cached).
+        no_count = cached and "comments" not in m
+        stale = (not synced) or (now - synced).days >= COMMENTS_STALE_DAYS or no_count
+        if known and n not in hot and not stale:
             continue
         pending.append(n)
-    # Priority: hot -> new -> the rest (stable sort)
-    pending.sort(key=lambda n: (0 if n in hot else 1, 0 if str(n) not in prev else 1, n))
+    # Priority: hot -> issues with cached comments (deletions/edits) -> the rest
+    pending.sort(key=lambda n: (0 if n in hot else 1, 0 if str(n) in prev else 1, n))
 
     # 3) Cache: keep only issue numbers that still exist in the log/active set
     out = {}
@@ -1100,29 +1135,29 @@ def sync_issue_comments(repo: str, incidents: dict, budget: int = COMMENTS_BUDGE
             break
         comments = fetch_issue_comments(repo, n)
         done += 1
+        if comments is None:
+            # Transient API failure: keep the cached comments and retry next run.
+            print(f"issue-comments: issue #{n} не получен — оставляю кэш")
+            continue
         cleaned = [{
             "author": "Администратор",
             "login": (c.get("user") or {}).get("login", ""),
             "body": (c.get("body") or "").strip(),
             "created_at": c.get("created_at", ""),
             "updated_at": c.get("updated_at", ""),
-        } for c in (comments or []) if _is_user_comment(c)]
+        } for c in comments if _is_user_comment(c)]
         key = str(n)
         if cleaned:
             out[key] = cleaned
         else:
             out.pop(key, None)
-        issues_meta[key] = {"synced": now.isoformat(timespec="seconds")}
+        issues_meta[key] = {
+            "synced": now.isoformat(timespec="seconds"),
+            "comments": len(comments),
+        }
 
     write_json(API_DIR / "issue-comments.json", out)
-    # Advance feed_at only when the queue is fully processed — otherwise the tail
-    # of hot issues would fall out of the feed and never be refreshed
-    if feed_ok and not pending[budget:]:
-        feed_at = feed_ts
-    write_json(API_DIR / "issue-comments-meta.json", {
-        "feed_at": feed_at,
-        "issues": issues_meta,
-    })
+    write_json(API_DIR / "issue-comments-meta.json", {"issues": issues_meta})
     print(f"issue-comments.json: {len(out)} issues с комментариями "
           f"(обновлено {done}, в очереди осталось {max(0, len(pending) - done)})")
 
@@ -1297,8 +1332,9 @@ def main() -> None:
     # a manual close finishes the event, the maintenance label requalifies an incident,
     # an issue like 'SERVER1 - Update' with the maintenance label enables maintenance
     ensure_labels(repo)
-    sync_incidents(incidents, repo, sites)
-    sync_closed_incidents(repo, sites)
+    comment_counts = {}
+    comment_counts.update(sync_incidents(incidents, repo, sites) or {})
+    comment_counts.update(sync_closed_incidents(repo, sites) or {})
 
     # Self-heal (bug 28.2): if an issue is open again, its entry must not
     # stay in the past log — remove it. A re-close recalculates everything.
@@ -1388,7 +1424,7 @@ def main() -> None:
     write_json(API_DIR / "incidents.json", incidents)
     if not load_log():
         write_json(API_DIR / "incidents-log.json", [])
-    sync_issue_comments(repo, incidents)
+    sync_issue_comments(repo, incidents, comment_counts)
     print("Saved:", HISTORY_DIR / "summary.json")
 
 
