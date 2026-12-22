@@ -466,7 +466,7 @@ window.Runicore = (function () {
 
     const modesEl = document.createElement('div');
     modesEl.className = 'cal-modes';
-    const MODE_BUTTONS = [['day', 'день'], ['week', 'неделя'], ['month', 'месяц'], ['all', 'все']];
+    const MODE_BUTTONS = [['day', 'день'], ['week', 'неделя'], ['month', 'месяц'], ['year', 'год'], ['all', 'все']];
     const modeBtnMap = {};
     for (const [m, label] of MODE_BUTTONS) {
       const b = document.createElement('button');
@@ -477,7 +477,20 @@ window.Runicore = (function () {
       modesEl.appendChild(b);
       modeBtnMap[m] = b;
     }
-    head.append(monthWrap, modesEl);
+    const navEl = document.createElement('div');
+    navEl.className = 'cal-nav';
+    const prevMonthBtn = document.createElement('button');
+    prevMonthBtn.type = 'button';
+    prevMonthBtn.className = 'cal-nav-btn';
+    prevMonthBtn.textContent = '‹';
+    prevMonthBtn.setAttribute('aria-label', 'Предыдущий месяц');
+    const nextMonthBtn = document.createElement('button');
+    nextMonthBtn.type = 'button';
+    nextMonthBtn.className = 'cal-nav-btn';
+    nextMonthBtn.textContent = '›';
+    nextMonthBtn.setAttribute('aria-label', 'Следующий месяц');
+    navEl.append(prevMonthBtn, nextMonthBtn);
+    head.append(monthWrap, navEl, modesEl);
 
     const weekdays = document.createElement('div');
     weekdays.className = 'cal-weekdays';
@@ -499,6 +512,7 @@ window.Runicore = (function () {
       const today = todayKey();
       if (mode === 'week') return { from: addDays(today, -7), to: today };
       if (mode === 'month') return { from: shiftMonths(today, -1), to: today };
+      if (mode === 'year') return { from: shiftMonths(today, -12), to: today };
       return null;
     }
     function getFilter() {
@@ -527,7 +541,9 @@ window.Runicore = (function () {
       prevY.disabled = popYear <= b.minY;
       prevY.addEventListener('click', () => { popYear -= 1; renderPopover(); });
       const yLabel = document.createElement('span');
-      yLabel.textContent = String(popYear);
+      yLabel.className = 'cal-pop-year';
+      const setPopYearText = (m) => { yLabel.textContent = pad2(m) + '.' + popYear; };
+      setPopYearText(viewMonth);
       const nextY = document.createElement('button');
       nextY.type = 'button';
       nextY.textContent = '›';
@@ -541,9 +557,12 @@ window.Runicore = (function () {
         const mb = document.createElement('button');
         mb.type = 'button';
         mb.textContent = MONTHS_SHORT_RU[m - 1];
+        mb.dataset.month = m;
         const v = ymValue(popYear, m);
         mb.disabled = v < ymValue(b.minY, b.minM) || v > ymValue(b.maxY, b.maxM);
         if (popYear === viewYear && m === viewMonth) mb.classList.add('active');
+        mb.addEventListener('mouseenter', () => setPopYearText(m));
+        mb.addEventListener('focus', () => setPopYearText(m));
         mb.addEventListener('click', () => {
           viewYear = popYear;
           viewMonth = m;
@@ -552,12 +571,22 @@ window.Runicore = (function () {
         });
         monthsEl.appendChild(mb);
       }
+      monthsEl.addEventListener('mouseleave', () => setPopYearText(viewMonth));
+      monthsEl.addEventListener('mouseover', (e) => {
+        const btn = e.target.closest ? e.target.closest('button[data-month]') : null;
+        if (btn) setPopYearText(Number(btn.dataset.month));
+      });
+      monthsEl.addEventListener('focusout', () => setPopYearText(viewMonth));
       pop.append(yRow, monthsEl);
     }
 
     function renderHeader() {
       monthNameEl.textContent = MONTHS_RU[viewMonth - 1];
       monthYearEl.textContent = String(viewYear);
+      const b = bounds();
+      const cur = ymValue(viewYear, viewMonth);
+      prevMonthBtn.disabled = cur <= ymValue(b.minY, b.minM);
+      nextMonthBtn.disabled = cur >= ymValue(b.maxY, b.maxM);
       for (const [m] of MODE_BUTTONS) {
         modeBtnMap[m].classList.toggle('active', m === mode);
       }
@@ -589,7 +618,7 @@ window.Runicore = (function () {
         if (key > today) { cell.classList.add('future'); cell.disabled = true; }
         if (earliestDay && key < earliestDay) cell.classList.add('nodata');
         if (mode === 'day' && key === selectedDay) cell.classList.add('selected');
-        if ((mode === 'week' || mode === 'month') && r && key >= r.from && key <= r.to) cell.classList.add('in-range');
+        if ((mode === 'week' || mode === 'month' || mode === 'year') && r && key >= r.from && key <= r.to) cell.classList.add('in-range');
         const num = document.createElement('span');
         num.className = 'cal-num';
         num.textContent = String(d);
@@ -637,8 +666,19 @@ window.Runicore = (function () {
       renderGrid();
     }
 
+    function stepMonth(delta) {
+      const b = bounds();
+      const cur = ymValue(viewYear, viewMonth);
+      const next = Math.max(ymValue(b.minY, b.minM), Math.min(ymValue(b.maxY, b.maxM), cur + delta));
+      if (next === cur) return;
+      viewYear = Math.floor(next / 12);
+      viewMonth = next % 12 + 1;
+      popOpen = false;
+      renderAll();
+    }
+
     function setMode(m) {
-      if (m === 'day' || m === 'week' || m === 'month') {
+      if (m === 'day' || m === 'week' || m === 'month' || m === 'year') {
         selectedDay = todayKey();
         viewYear = Number(selectedDay.slice(0, 4));
         viewMonth = Number(selectedDay.slice(5, 7));
@@ -648,6 +688,9 @@ window.Runicore = (function () {
       renderAll();
       emit();
     }
+
+    prevMonthBtn.addEventListener('click', () => stepMonth(-1));
+    nextMonthBtn.addEventListener('click', () => stepMonth(1));
 
     monthBtn.addEventListener('click', (e) => {
       e.stopPropagation();
