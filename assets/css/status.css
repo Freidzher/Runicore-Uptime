@@ -79,7 +79,7 @@ h1 {
   border-left-width: 3px;
   transition: border-color .25s, transform .15s;
 }
-.incident:hover { border-color: rgba(46, 204, 113, .5); transform: translateX(2px); }
+.incident:not(.evt):hover { border-color: rgba(46, 204, 113, .5); transform: translateX(2px); }
 /* An active event card carries the status pill on its top border (overhang ~9px).
    Compensate in the layout: 23px on top keeps the visual gap to the previous
    card at ~14px, and 16px padding-top keeps ~7px between the pill and the text. */
@@ -126,7 +126,7 @@ h1 {
   color: var(--muted); font-size: .78rem; font-weight: 600;
   white-space: nowrap; user-select: none; transition: color .2s;
 }
-.incident:hover .comment-badge { color: var(--accent); }
+.incident:not(.evt):hover .comment-badge { color: var(--accent); }
 /* Narrow screens (phone): tighter card, more compact labels/counter so the
    long meta and the right column fit */
 @media (max-width: 480px) {
@@ -218,13 +218,15 @@ h1 {
   background: var(--card); border: 1px solid var(--border); border-radius: 14px;
   backdrop-filter: blur(8px);
 }
-.cal-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.cal-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
 .cal-month-wrap { position: relative; }
 .cal-month-btn {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; gap: 10px;
   background: transparent; border: none; color: var(--text); cursor: pointer;
-  font-family: inherit; font-size: 1rem; font-weight: 700; padding: 2px;
+  font-family: inherit; font-size: 1rem; font-weight: 700; padding: 2px 0;
 }
+.cal-month-label { display: inline-flex; align-items: baseline; gap: 7px; }
+.cal-month-year { color: var(--muted); font-weight: 600; }
 .cal-month-btn:hover { color: var(--accent); }
 .cal-chev {
   width: 7px; height: 7px; display: inline-block;
@@ -264,15 +266,15 @@ h1 {
 .cal-modes button:hover:not(.active) { border-color: rgba(46, 204, 113, .5); color: var(--text); }
 .cal-modes button.active { border-color: var(--accent); color: var(--text); background: rgba(46, 204, 113, .15); }
 .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
-.cal-weekdays { margin-bottom: 4px; }
+.cal-weekdays { margin-bottom: 8px; }
 .cal-weekdays span {
   text-align: center; color: var(--muted); font-size: .68rem; font-weight: 600;
-  letter-spacing: .04em; padding: 2px 0;
+  letter-spacing: .04em; padding: 2px 0 4px;
 }
 .cal-grid { gap: 2px 0; }
 .cal-day {
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-  gap: 1px; min-height: 46px; padding: 5px 0 4px; border-radius: 10px;
+  gap: 1px; min-height: 48px; padding: 6px 0 5px; border-radius: 10px;
   background: transparent; border: 1px solid transparent; color: var(--text);
   font-family: inherit; cursor: pointer; transition: background .15s, border-color .15s;
 }
@@ -307,9 +309,10 @@ h1 {
   .past-cal { max-width: none; padding: 12px 10px 10px; }
   .cal-head { gap: 6px; }
   .cal-month-btn { font-size: .9rem; gap: 6px; }
+  .cal-month-label { gap: 5px; }
   .cal-modes { gap: 3px; }
   .cal-modes button { padding: 4px 5px; font-size: .68rem; }
-  .cal-day { min-height: 44px; }
+  .cal-day { min-height: 46px; }
 }
 footer {
   text-align: center; margin-top: 50px; padding-top: 24px;

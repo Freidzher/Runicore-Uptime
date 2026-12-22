@@ -7,6 +7,7 @@
   const descEl = document.getElementById('evtDesc');
   const commentsEl = document.getElementById('evtComments');
   const linksEl = document.getElementById('serviceLinks');
+  const linksTitleEl = document.getElementById('serviceLinksTitle');
   const labelsEl = document.getElementById('evtLabels');
   const { fmtTs, fmtDuration, modeOf, liveMinutes, setFooterYear, fetchJson, esc, EMOJI_RE } = window.Runicore;
 
@@ -119,6 +120,7 @@
       linksEl.appendChild(a);
     }
     linksEl.style.display = seen.size ? '' : 'none';
+    if (linksTitleEl) linksTitleEl.style.display = seen.size ? '' : 'none';
   }
 
   // Admin comments from GitHub Issues (api/issue-comments.json), newest first.

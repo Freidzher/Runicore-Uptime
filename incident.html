@@ -10,7 +10,7 @@
   <link rel="icon" sizes="96x96" type="image/png" href="assets/icons/favicon-96x96.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="assets/manifest.json">
-  <link rel="stylesheet" href="assets/css/status.css?v=38">
+  <link rel="stylesheet" href="assets/css/status.css?v=39">
   <title>Событие — Runicore</title>
   <style>
     /* Incident page styles */
@@ -73,7 +73,8 @@
     .comment-head b { color: #52f099; font-size: .9rem; }
     .comment-time { color: var(--muted); font-size: .78rem; }
     .comment-body { font-size: .92rem; line-height: 1.5; white-space: pre-line; word-break: break-word; }
-    .service-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .service-links-title { font-weight: 700; font-size: .95rem; margin: 18px 0 10px; }
+    .service-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
     .service-btn {
       display: inline-flex; align-items: center; gap: 8px;
       background: rgba(46, 204, 113, 0.1); border: 1px solid var(--border);
@@ -98,12 +99,13 @@
       <div class="meta" id="evtMeta"></div>
       <div class="desc" id="evtDesc"></div>
     </div>
+    <div class="service-links-title" id="serviceLinksTitle" style="display:none">Затронутые сервисы:</div>
     <div class="service-links" id="serviceLinks" style="display:none"></div>
     <footer>© 2024–<span id="year"></span> Runicore. Все права защищены.</footer>
   </div>
 
-  <script src="assets/js/common.js?v=45"></script>
-  <script src="assets/js/incident.js?v=26"></script>
+  <script src="assets/js/common.js?v=46"></script>
+  <script src="assets/js/incident.js?v=27"></script>
   <script src="assets/js/snow.js?v=1" defer></script>
 </body>
 </html>

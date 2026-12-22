@@ -392,17 +392,18 @@ window.Runicore = (function () {
   function mondayOffset(key) {
     return (dayUtc(key).getUTCDay() + 6) % 7; // 0 = Monday
   }
-  function weekRange(key) {
-    const from = addDays(key, -mondayOffset(key));
-    return { from, to: addDays(from, 6) };
-  }
   function daysInMonth(y, m) {
     return new Date(Date.UTC(y, m, 0)).getUTCDate();
   }
   function pad2(n) { return n < 10 ? '0' + n : String(n); }
-  function monthRange(y, m) {
-    const mm = pad2(m);
-    return { from: y + '-' + mm + '-01', to: y + '-' + mm + '-' + pad2(daysInMonth(y, m)) };
+  // Shift a day key by whole months, clamping the day to the target month length.
+  function shiftMonths(key, delta) {
+    const p = key.split('-').map(Number);
+    const total = p[0] * 12 + (p[1] - 1) + delta;
+    const y = Math.floor(total / 12);
+    const m = ((total % 12) + 12) % 12 + 1;
+    const d = Math.min(p[2], daysInMonth(y, m));
+    return y + '-' + pad2(m) + '-' + pad2(d);
   }
   const MONTHS_RU = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
   const MONTHS_SHORT_RU = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
@@ -452,6 +453,11 @@ window.Runicore = (function () {
     chev.className = 'cal-chev';
     const monthLabel = document.createElement('span');
     monthLabel.className = 'cal-month-label';
+    const monthNameEl = document.createElement('span');
+    monthNameEl.className = 'cal-month-name';
+    const monthYearEl = document.createElement('span');
+    monthYearEl.className = 'cal-month-year';
+    monthLabel.append(monthNameEl, monthYearEl);
     monthBtn.append(chev, monthLabel);
     const pop = document.createElement('div');
     pop.className = 'cal-month-pop';
@@ -489,8 +495,10 @@ window.Runicore = (function () {
     function currentRange() {
       if (mode === 'all') return null;
       if (mode === 'day') return { from: selectedDay, to: selectedDay };
-      if (mode === 'week') return weekRange(selectedDay);
-      if (mode === 'month') return monthRange(viewYear, viewMonth);
+      // Rolling windows ending today: never include future (nonexistent) days.
+      const today = todayKey();
+      if (mode === 'week') return { from: addDays(today, -7), to: today };
+      if (mode === 'month') return { from: shiftMonths(today, -1), to: today };
       return null;
     }
     function getFilter() {
@@ -541,7 +549,6 @@ window.Runicore = (function () {
           viewMonth = m;
           popOpen = false;
           renderAll();
-          if (mode === 'month') emit();
         });
         monthsEl.appendChild(mb);
       }
@@ -549,7 +556,8 @@ window.Runicore = (function () {
     }
 
     function renderHeader() {
-      monthLabel.textContent = MONTHS_RU[viewMonth - 1] + ' ' + viewYear;
+      monthNameEl.textContent = MONTHS_RU[viewMonth - 1];
+      monthYearEl.textContent = String(viewYear);
       for (const [m] of MODE_BUTTONS) {
         modeBtnMap[m].classList.toggle('active', m === mode);
       }
@@ -630,7 +638,7 @@ window.Runicore = (function () {
     }
 
     function setMode(m) {
-      if (m === 'day' || m === 'week') {
+      if (m === 'day' || m === 'week' || m === 'month') {
         selectedDay = todayKey();
         viewYear = Number(selectedDay.slice(0, 4));
         viewMonth = Number(selectedDay.slice(5, 7));
