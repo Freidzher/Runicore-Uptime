@@ -224,6 +224,7 @@ h1 {
   display: inline-flex; align-items: center; gap: 10px;
   background: transparent; border: none; color: var(--text); cursor: pointer;
   font-family: inherit; font-size: 1rem; font-weight: 700; padding: 2px 0;
+  min-width: 152px; white-space: nowrap;
   transition: color .2s;
 }
 .cal-month-label { display: inline-flex; align-items: baseline; gap: 7px; }
@@ -315,15 +316,23 @@ h1 {
   color: var(--muted); font-size: .86rem; padding: 14px 16px;
   border: 1px dashed var(--border); border-radius: 10px; margin-bottom: 12px;
 }
+@media (max-width: 540px) {
+  .cal-head { row-gap: 8px; }
+  .cal-modes {
+    order: 3; width: 100%; margin-left: 0;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+  }
+  .cal-modes button { padding: 5px 2px; text-align: center; }
+}
 @media (max-width: 480px) {
   .past-cal { max-width: none; padding: 12px 10px 10px; }
   .cal-head { gap: 6px; }
-  .cal-month-btn { font-size: .9rem; gap: 6px; }
+  .cal-month-btn { font-size: .9rem; gap: 6px; min-width: 136px; }
   .cal-month-label { gap: 5px; }
   .cal-nav { gap: 3px; }
   .cal-nav-btn { width: 26px; height: 26px; font-size: .9rem; }
   .cal-modes { gap: 3px; }
-  .cal-modes button { padding: 4px 5px; font-size: .68rem; }
+  .cal-modes button { padding: 5px 2px; font-size: .68rem; }
   .cal-day { min-height: 46px; }
 }
 footer {
