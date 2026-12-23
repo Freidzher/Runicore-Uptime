@@ -435,6 +435,7 @@ window.Runicore = (function () {
     let viewYear = Number(initialToday.slice(0, 4));
     let viewMonth = Number(initialToday.slice(5, 7));
     let popOpen = false;
+    let modeMenuOpen = false;
     let popYear = viewYear;
 
     mount.innerHTML = '';
@@ -464,9 +465,22 @@ window.Runicore = (function () {
     pop.hidden = true;
     monthWrap.append(monthBtn, pop);
 
+    const MODE_BUTTONS = [['day', 'день'], ['week', 'неделя'], ['month', 'месяц'], ['year', 'год'], ['all', 'все']];
+    function arrowSvg(dir) {
+      const d = dir === 'prev' ? 'M14.5 6.5 9 12l5.5 5.5' : 'M9.5 6.5 15 12l-5.5 5.5';
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+    }
+    function makeArrowBtn(dir) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cal-nav-btn';
+      b.innerHTML = arrowSvg(dir);
+      b.setAttribute('aria-label', dir === 'prev' ? 'Предыдущий месяц' : 'Следующий месяц');
+      b.addEventListener('click', () => stepMonth(dir === 'prev' ? -1 : 1));
+      return b;
+    }
     const modesEl = document.createElement('div');
     modesEl.className = 'cal-modes';
-    const MODE_BUTTONS = [['day', 'день'], ['week', 'неделя'], ['month', 'месяц'], ['year', 'год'], ['all', 'все']];
     const modeBtnMap = {};
     for (const [m, label] of MODE_BUTTONS) {
       const b = document.createElement('button');
@@ -477,20 +491,40 @@ window.Runicore = (function () {
       modesEl.appendChild(b);
       modeBtnMap[m] = b;
     }
-    const navEl = document.createElement('div');
-    navEl.className = 'cal-nav';
-    const prevMonthBtn = document.createElement('button');
-    prevMonthBtn.type = 'button';
-    prevMonthBtn.className = 'cal-nav-btn';
-    prevMonthBtn.textContent = '‹';
-    prevMonthBtn.setAttribute('aria-label', 'Предыдущий месяц');
-    const nextMonthBtn = document.createElement('button');
-    nextMonthBtn.type = 'button';
-    nextMonthBtn.className = 'cal-nav-btn';
-    nextMonthBtn.textContent = '›';
-    nextMonthBtn.setAttribute('aria-label', 'Следующий месяц');
-    navEl.append(prevMonthBtn, nextMonthBtn);
-    head.append(monthWrap, navEl, modesEl);
+
+    // Mobile controls: prev arrow, mode dropdown, next arrow.
+    const mobileCtrlEl = document.createElement('div');
+    mobileCtrlEl.className = 'cal-mobile-ctrl';
+    const prevInlineBtn = makeArrowBtn('prev');
+    const nextInlineBtn = makeArrowBtn('next');
+    const modeWrap = document.createElement('div');
+    modeWrap.className = 'cal-mode-wrap';
+    const modeBtn = document.createElement('button');
+    modeBtn.type = 'button';
+    modeBtn.className = 'cal-mode-btn';
+    modeBtn.setAttribute('aria-haspopup', 'listbox');
+    modeBtn.setAttribute('aria-expanded', 'false');
+    const modeBtnLabel = document.createElement('span');
+    modeBtnLabel.className = 'cal-mode-btn-label';
+    const modeChev = document.createElement('span');
+    modeChev.className = 'cal-mode-chev';
+    modeBtn.append(modeBtnLabel, modeChev);
+    const modePop = document.createElement('div');
+    modePop.className = 'cal-mode-pop';
+    modePop.hidden = true;
+    const modePopMap = {};
+    for (const [m, label] of MODE_BUTTONS) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.mode = m;
+      b.textContent = label;
+      b.addEventListener('click', () => { modeMenuOpen = false; setMode(m); });
+      modePop.appendChild(b);
+      modePopMap[m] = b;
+    }
+    modeWrap.append(modeBtn, modePop);
+    mobileCtrlEl.append(prevInlineBtn, modeWrap, nextInlineBtn);
+    head.append(monthWrap, modesEl, mobileCtrlEl);
 
     const weekdays = document.createElement('div');
     weekdays.className = 'cal-weekdays';
@@ -501,7 +535,17 @@ window.Runicore = (function () {
     }
     const grid = document.createElement('div');
     grid.className = 'cal-grid';
-    root.append(head, weekdays, grid);
+    const main = document.createElement('div');
+    main.className = 'cal-main';
+    main.append(weekdays, grid);
+    const body = document.createElement('div');
+    body.className = 'cal-body';
+    const prevSideBtn = makeArrowBtn('prev');
+    prevSideBtn.classList.add('cal-side-btn');
+    const nextSideBtn = makeArrowBtn('next');
+    nextSideBtn.classList.add('cal-side-btn');
+    body.append(prevSideBtn, main, nextSideBtn);
+    root.append(head, body);
     mount.appendChild(root);
 
     function todayKey() { return mskDayKey(Date.now()); }
@@ -536,7 +580,7 @@ window.Runicore = (function () {
       yRow.className = 'cal-year-row';
       const prevY = document.createElement('button');
       prevY.type = 'button';
-      prevY.textContent = '‹';
+      prevY.innerHTML = arrowSvg('prev');
       prevY.setAttribute('aria-label', 'Предыдущий год');
       prevY.disabled = popYear <= b.minY;
       prevY.addEventListener('click', () => { popYear -= 1; renderPopover(); });
@@ -546,7 +590,7 @@ window.Runicore = (function () {
       setPopYearText(viewMonth);
       const nextY = document.createElement('button');
       nextY.type = 'button';
-      nextY.textContent = '›';
+      nextY.innerHTML = arrowSvg('next');
       nextY.setAttribute('aria-label', 'Следующий год');
       nextY.disabled = popYear >= b.maxY;
       nextY.addEventListener('click', () => { popYear += 1; renderPopover(); });
@@ -585,11 +629,18 @@ window.Runicore = (function () {
       monthYearEl.textContent = String(viewYear);
       const b = bounds();
       const cur = ymValue(viewYear, viewMonth);
-      prevMonthBtn.disabled = cur <= ymValue(b.minY, b.minM);
-      nextMonthBtn.disabled = cur >= ymValue(b.maxY, b.maxM);
-      for (const [m] of MODE_BUTTONS) {
+      const prevDisabled = cur <= ymValue(b.minY, b.minM);
+      const nextDisabled = cur >= ymValue(b.maxY, b.maxM);
+      for (const btn of [prevInlineBtn, prevSideBtn]) btn.disabled = prevDisabled;
+      for (const btn of [nextInlineBtn, nextSideBtn]) btn.disabled = nextDisabled;
+      for (const [m, label] of MODE_BUTTONS) {
         modeBtnMap[m].classList.toggle('active', m === mode);
+        modePopMap[m].classList.toggle('active', m === mode);
+        if (m === mode) modeBtnLabel.textContent = label;
       }
+      modeBtn.classList.toggle('open', modeMenuOpen);
+      modeBtn.setAttribute('aria-expanded', modeMenuOpen ? 'true' : 'false');
+      modePop.hidden = !modeMenuOpen;
       monthBtn.classList.toggle('open', popOpen);
       monthBtn.setAttribute('aria-expanded', popOpen ? 'true' : 'false');
       pop.hidden = !popOpen;
@@ -674,6 +725,7 @@ window.Runicore = (function () {
       viewYear = Math.floor(next / 12);
       viewMonth = next % 12 + 1;
       popOpen = false;
+      modeMenuOpen = false;
       renderAll();
     }
 
@@ -685,25 +737,39 @@ window.Runicore = (function () {
       }
       mode = m;
       popOpen = false;
+      modeMenuOpen = false;
       renderAll();
       emit();
     }
 
-    prevMonthBtn.addEventListener('click', () => stepMonth(-1));
-    nextMonthBtn.addEventListener('click', () => stepMonth(1));
-
     monthBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       popOpen = !popOpen;
+      if (popOpen) modeMenuOpen = false;
       popYear = viewYear;
       renderHeader();
     });
+    modeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      modeMenuOpen = !modeMenuOpen;
+      if (modeMenuOpen) popOpen = false;
+      renderHeader();
+    });
     pop.addEventListener('click', (e) => e.stopPropagation());
+    modePop.addEventListener('click', (e) => e.stopPropagation());
     document.addEventListener('click', () => {
-      if (popOpen) { popOpen = false; renderHeader(); }
+      if (popOpen || modeMenuOpen) {
+        popOpen = false;
+        modeMenuOpen = false;
+        renderHeader();
+      }
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && popOpen) { popOpen = false; renderHeader(); }
+      if (e.key === 'Escape' && (popOpen || modeMenuOpen)) {
+        popOpen = false;
+        modeMenuOpen = false;
+        renderHeader();
+      }
     });
 
     renderAll();
