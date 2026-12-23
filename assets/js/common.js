@@ -853,7 +853,7 @@ window.Runicore = (function () {
 
     // Swipe over the day grid:
     //   vertical   top -> bottom = older month, bottom -> top = newer month;
-    //   horizontal (compat) left -> right = newer month, right -> left = older month.
+    //   horizontal (compat) left -> right = older month, right -> left = newer month.
     // Works with touch (pointerType=touch) and mouse drag on desktop.
     gridView.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -883,8 +883,8 @@ window.Runicore = (function () {
         delta = dy > 0 ? -1 : 1;
         motion = { axis: 'y', oldDir: dy > 0 ? 1 : -1 };
       } else if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        // Left -> right = newer (+1), right -> left = older (-1).
-        delta = dx > 0 ? 1 : -1;
+        // Left -> right = older (-1), right -> left = newer (+1).
+        delta = dx > 0 ? -1 : 1;
         motion = { axis: 'x', oldDir: dx > 0 ? 1 : -1 };
       }
       if (!delta) return;
