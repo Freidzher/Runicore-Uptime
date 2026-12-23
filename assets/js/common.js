@@ -437,6 +437,11 @@ window.Runicore = (function () {
     let popOpen = false;
     let modeMenuOpen = false;
     let popYear = viewYear;
+    let gridGhost = null;
+    let gridAnims = [];
+    let swipeState = null;
+    let suppressGridClick = false;
+    let suppressTimer = 0;
 
     mount.innerHTML = '';
     const root = document.createElement('div');
@@ -524,7 +529,14 @@ window.Runicore = (function () {
     }
     modeWrap.append(modeBtn, modePop);
     mobileCtrlEl.append(prevInlineBtn, modeWrap, nextInlineBtn);
-    head.append(monthWrap, modesEl, mobileCtrlEl);
+
+    // Desktop arrows: right next to the month selector (fixed month width keeps them still).
+    const desktopNav = document.createElement('div');
+    desktopNav.className = 'cal-nav cal-desktop-nav';
+    const prevMonthBtn = makeArrowBtn('prev');
+    const nextMonthBtn = makeArrowBtn('next');
+    desktopNav.append(prevMonthBtn, nextMonthBtn);
+    head.append(monthWrap, desktopNav, modesEl, mobileCtrlEl);
 
     const weekdays = document.createElement('div');
     weekdays.className = 'cal-weekdays';
@@ -535,17 +547,10 @@ window.Runicore = (function () {
     }
     const grid = document.createElement('div');
     grid.className = 'cal-grid';
-    const main = document.createElement('div');
-    main.className = 'cal-main';
-    main.append(weekdays, grid);
-    const body = document.createElement('div');
-    body.className = 'cal-body';
-    const prevSideBtn = makeArrowBtn('prev');
-    prevSideBtn.classList.add('cal-side-btn');
-    const nextSideBtn = makeArrowBtn('next');
-    nextSideBtn.classList.add('cal-side-btn');
-    body.append(prevSideBtn, main, nextSideBtn);
-    root.append(head, body);
+    const gridView = document.createElement('div');
+    gridView.className = 'cal-grid-view';
+    gridView.append(grid);
+    root.append(head, weekdays, gridView);
     mount.appendChild(root);
 
     function todayKey() { return mskDayKey(Date.now()); }
@@ -631,8 +636,8 @@ window.Runicore = (function () {
       const cur = ymValue(viewYear, viewMonth);
       const prevDisabled = cur <= ymValue(b.minY, b.minM);
       const nextDisabled = cur >= ymValue(b.maxY, b.maxM);
-      for (const btn of [prevInlineBtn, prevSideBtn]) btn.disabled = prevDisabled;
-      for (const btn of [nextInlineBtn, nextSideBtn]) btn.disabled = nextDisabled;
+      for (const btn of [prevInlineBtn, prevMonthBtn]) btn.disabled = prevDisabled;
+      for (const btn of [nextInlineBtn, nextMonthBtn]) btn.disabled = nextDisabled;
       for (const [m, label] of MODE_BUTTONS) {
         modeBtnMap[m].classList.toggle('active', m === mode);
         modePopMap[m].classList.toggle('active', m === mode);
@@ -647,17 +652,32 @@ window.Runicore = (function () {
       if (popOpen) renderPopover();
     }
 
+    function outsideCell(dayNum) {
+      const cell = document.createElement('div');
+      cell.className = 'cal-day outside';
+      cell.setAttribute('aria-hidden', 'true');
+      const num = document.createElement('span');
+      num.className = 'cal-num';
+      num.textContent = String(dayNum);
+      const dots = document.createElement('span');
+      dots.className = 'cal-dots';
+      cell.append(num, dots);
+      return cell;
+    }
+
     function renderGrid() {
       grid.innerHTML = '';
       const firstKey = viewYear + '-' + pad2(viewMonth) + '-01';
       const lead = mondayOffset(firstKey);
       const total = daysInMonth(viewYear, viewMonth);
+      const prevKey = shiftMonths(firstKey, -1);
+      const prevTotal = daysInMonth(Number(prevKey.slice(0, 4)), Number(prevKey.slice(5, 7)));
       const today = todayKey();
       const r = currentRange();
+      // Always render 6 weeks (42 cells): adjacent-month days fill the leading
+      // and trailing slots as inactive numbers, keeping calendar height stable.
       for (let i = 0; i < lead; i++) {
-        const blank = document.createElement('div');
-        blank.className = 'cal-day blank';
-        grid.appendChild(blank);
+        grid.appendChild(outsideCell(prevTotal - lead + 1 + i));
       }
       for (let d = 1; d <= total; d++) {
         const key = viewYear + '-' + pad2(viewMonth) + '-' + pad2(d);
@@ -705,28 +725,75 @@ window.Runicore = (function () {
         cell.append(num, dots);
         grid.appendChild(cell);
       }
-      while (grid.children.length % 7 !== 0) {
-        const blank = document.createElement('div');
-        blank.className = 'cal-day blank';
-        grid.appendChild(blank);
+      let nextDay = 1;
+      while (grid.children.length < 42) {
+        grid.appendChild(outsideCell(nextDay++));
       }
     }
 
+    function clearGridAnim() {
+      for (const a of gridAnims) { try { a.cancel(); } catch (e) {} }
+      gridAnims = [];
+      if (gridGhost && gridGhost.parentNode) gridGhost.parentNode.removeChild(gridGhost);
+      gridGhost = null;
+    }
+
+    function startGridGhost() {
+      clearGridAnim();
+      const ghost = grid.cloneNode(true);
+      ghost.classList.add('cal-grid-ghost');
+      ghost.setAttribute('aria-hidden', 'true');
+      for (const b of ghost.querySelectorAll('button')) b.tabIndex = -1;
+      gridView.appendChild(ghost);
+      gridGhost = ghost;
+      return ghost;
+    }
+
+    function runGridSlide(ghost, delta) {
+      if (!ghost || !grid.animate || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+        if (gridGhost === ghost) gridGhost = null;
+        return;
+      }
+      const outX = delta < 0 ? '-100%' : '100%';
+      const inX = delta < 0 ? '100%' : '-100%';
+      const timing = { duration: 240, easing: 'cubic-bezier(.22,.61,.36,1)' };
+      const a1 = ghost.animate(
+        [{ transform: 'translateX(0)', opacity: 1 }, { transform: 'translateX(' + outX + ')', opacity: 0 }],
+        timing
+      );
+      const a2 = grid.animate(
+        [{ transform: 'translateX(' + inX + ')', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }],
+        timing
+      );
+      gridAnims = [a1, a2];
+      Promise.all([a1.finished.catch(() => {}), a2.finished.catch(() => {})]).then(() => {
+        if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+        if (gridGhost === ghost) gridGhost = null;
+        if (gridAnims.length === 2 && gridAnims[0] === a1) gridAnims = [];
+      });
+    }
+
     function renderAll() {
+      clearGridAnim();
       renderHeader();
       renderGrid();
     }
 
-    function stepMonth(delta) {
+    function stepMonth(delta, animate) {
       const b = bounds();
       const cur = ymValue(viewYear, viewMonth);
       const next = Math.max(ymValue(b.minY, b.minM), Math.min(ymValue(b.maxY, b.maxM), cur + delta));
       if (next === cur) return;
+      const doAnim = animate !== false;
+      if (doAnim) startGridGhost(); else clearGridAnim();
       viewYear = Math.floor(next / 12);
       viewMonth = next % 12 + 1;
       popOpen = false;
       modeMenuOpen = false;
-      renderAll();
+      renderHeader();
+      renderGrid();
+      if (doAnim) runGridSlide(gridGhost, delta);
     }
 
     function setMode(m) {
@@ -771,6 +838,44 @@ window.Runicore = (function () {
         renderHeader();
       }
     });
+
+    // Horizontal swipe over the day grid: left = previous month, right = next month.
+    // Works with both touch (pointerType=touch) and mouse drag on desktop.
+    gridView.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.target.closest && e.target.closest('.cal-grid-ghost')) return;
+      swipeState = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now() };
+    });
+    gridView.addEventListener('pointermove', (e) => {
+      if (!swipeState || e.pointerId !== swipeState.id) return;
+      const dx = e.clientX - swipeState.x;
+      const dy = e.clientY - swipeState.y;
+      if (Math.abs(dx) > 20 && Math.abs(dx) > Math.abs(dy)) {
+        try { gridView.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+    });
+    function finishSwipe(e) {
+      if (!swipeState || e.pointerId !== swipeState.id) return;
+      const st = swipeState;
+      swipeState = null;
+      const dx = e.clientX - st.x;
+      const dy = e.clientY - st.y;
+      const dt = Date.now() - st.t;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2 && dt < 900) {
+        suppressGridClick = true;
+        clearTimeout(suppressTimer);
+        suppressTimer = setTimeout(() => { suppressGridClick = false; }, 120);
+        stepMonth(dx < 0 ? -1 : 1, true);
+      }
+    }
+    gridView.addEventListener('pointerup', finishSwipe);
+    gridView.addEventListener('pointercancel', () => { swipeState = null; });
+    gridView.addEventListener('click', (e) => {
+      if (suppressGridClick) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
 
     renderAll();
 

@@ -79,7 +79,7 @@ h1 {
   border-left-width: 3px;
   transition: border-color .25s, transform .15s;
 }
-.incident:not(.evt):hover { border-color: rgba(46, 204, 113, .5); transform: translateX(2px); }
+.incident:not(.evt):hover { transform: translateX(2px); }
 /* An active event card carries the status pill on its top border (overhang ~9px).
    Compensate in the layout: 23px on top keeps the visual gap to the previous
    card at ~14px, and 16px padding-top keeps ~7px between the pill and the text. */
@@ -230,14 +230,10 @@ h1 {
 .cal-month-label { display: inline-flex; align-items: baseline; gap: 7px; }
 .cal-month-year { color: inherit; font-weight: 600; }
 .cal-month-btn:hover { color: var(--accent); }
-.cal-body {
-  display: grid; grid-template-columns: 32px minmax(0, 1fr) 32px;
-  column-gap: 8px; align-items: center;
-}
-.cal-main { min-width: 0; }
+.cal-nav { display: flex; gap: 4px; }
 .cal-nav-btn {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 32px; height: 32px; padding: 0; border-radius: 50%;
+  width: 28px; height: 28px; padding: 0; border-radius: 8px;
   border: 1px solid rgba(46, 204, 113, .22);
   background: rgba(46, 204, 113, .06);
   color: rgba(46, 204, 113, .82);
@@ -245,7 +241,7 @@ h1 {
   transition: border-color .2s, color .2s, background .2s, box-shadow .2s, transform .15s;
 }
 .cal-nav-btn svg {
-  width: 17px; height: 17px; fill: none; stroke: currentColor;
+  width: 15px; height: 15px; fill: none; stroke: currentColor;
   stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
 .cal-nav-btn:hover:not(:disabled) {
@@ -304,7 +300,7 @@ h1 {
 .cal-pop-year { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
 .cal-year-row button {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 28px; height: 28px; padding: 0; border-radius: 50%;
+  width: 28px; height: 28px; padding: 0; border-radius: 8px;
   border: 1px solid rgba(46, 204, 113, .22); background: rgba(46, 204, 113, .06);
   color: rgba(46, 204, 113, .82); cursor: pointer; font-family: inherit;
   transition: border-color .2s, color .2s, background .2s;
@@ -338,7 +334,15 @@ h1 {
   text-align: center; color: var(--muted); font-size: .68rem; font-weight: 600;
   letter-spacing: .04em; padding: 2px 0 4px;
 }
+.cal-grid-view {
+  position: relative; overflow: hidden;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
 .cal-grid { gap: 2px 0; }
+.cal-grid-ghost {
+  position: absolute; top: 0; left: 0; width: 100%;
+  pointer-events: none;
+}
 .cal-day {
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
   gap: 1px; min-height: 48px; padding: 6px 0 5px; border-radius: 10px;
@@ -346,7 +350,9 @@ h1 {
   font-family: inherit; cursor: pointer; transition: background .15s, border-color .15s;
 }
 .cal-day.blank { visibility: hidden; pointer-events: none; }
-.cal-day:not(.blank):not(:disabled):hover { background: rgba(46, 204, 113, .08); }
+.cal-day.outside { pointer-events: none; cursor: default; }
+.cal-day.outside .cal-num { color: rgba(255, 255, 255, .24); font-weight: 500; }
+.cal-day:not(.blank):not(.outside):not(:disabled):hover { background: rgba(46, 204, 113, .08); }
 .cal-day .cal-num {
   display: inline-flex; align-items: center; justify-content: center;
   width: 26px; height: 26px; border-radius: 50%;
@@ -375,9 +381,8 @@ h1 {
 @media (max-width: 540px) {
   .cal-head { gap: 6px; row-gap: 8px; }
   .cal-modes { display: none; }
+  .cal-desktop-nav { display: none; }
   .cal-mobile-ctrl { display: flex; }
-  .cal-body { display: block; }
-  .cal-side-btn { display: none; }
 }
 @media (max-width: 480px) {
   .past-cal { max-width: none; padding: 12px 10px 10px; }
@@ -386,7 +391,7 @@ h1 {
   .cal-month-label { gap: 5px; }
   .cal-mobile-ctrl { gap: 3px; }
   .cal-nav-btn { width: 26px; height: 26px; }
-  .cal-nav-btn svg { width: 15px; height: 15px; }
+  .cal-nav-btn svg { width: 14px; height: 14px; }
   .cal-mode-btn { min-width: 84px; height: 28px; padding: 0 6px; font-size: .72rem; }
   .cal-mode-pop button { font-size: .74rem; padding: 6px 9px; }
   .cal-day { min-height: 46px; }
@@ -395,7 +400,7 @@ h1 {
   .cal-month-btn { min-width: 122px; font-size: .84rem; gap: 5px; }
   .cal-mobile-ctrl { gap: 2px; }
   .cal-nav-btn { width: 24px; height: 24px; }
-  .cal-nav-btn svg { width: 14px; height: 14px; }
+  .cal-nav-btn svg { width: 13px; height: 13px; }
   .cal-mode-btn { min-width: 74px; padding: 0 5px; font-size: .68rem; }
 }
 footer {
