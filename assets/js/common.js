@@ -472,7 +472,7 @@ window.Runicore = (function () {
 
     const MODE_BUTTONS = [['day', 'день'], ['week', 'неделя'], ['month', 'месяц'], ['year', 'год'], ['all', 'все']];
     function arrowSvg(dir) {
-      const d = dir === 'prev' ? 'M14.5 6.5 9 12l5.5 5.5' : 'M9.5 6.5 15 12l-5.5 5.5';
+      const d = dir === 'prev' ? 'M6.5 14.5 12 9l5.5 5.5' : 'M6.5 9.5 12 15l5.5-5.5';
       return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
     }
     function makeArrowBtn(dir) {
@@ -755,15 +755,17 @@ window.Runicore = (function () {
         if (gridGhost === ghost) gridGhost = null;
         return;
       }
-      const outX = delta < 0 ? '-100%' : '100%';
-      const inX = delta < 0 ? '100%' : '-100%';
+      // Older month (delta < 0) slides down and the new grid enters from above;
+      // newer month (delta > 0) slides up and enters from below.
+      const outY = delta < 0 ? '100%' : '-100%';
+      const inY = delta < 0 ? '-100%' : '100%';
       const timing = { duration: 240, easing: 'cubic-bezier(.22,.61,.36,1)' };
       const a1 = ghost.animate(
-        [{ transform: 'translateX(0)', opacity: 1 }, { transform: 'translateX(' + outX + ')', opacity: 0 }],
+        [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(' + outY + ')', opacity: 0 }],
         timing
       );
       const a2 = grid.animate(
-        [{ transform: 'translateX(' + inX + ')', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }],
+        [{ transform: 'translateY(' + inY + ')', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }],
         timing
       );
       gridAnims = [a1, a2];
@@ -839,7 +841,7 @@ window.Runicore = (function () {
       }
     });
 
-    // Horizontal swipe over the day grid: left = previous month, right = next month.
+    // Vertical swipe over the day grid: down = older month, up = newer month.
     // Works with both touch (pointerType=touch) and mouse drag on desktop.
     gridView.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -850,7 +852,7 @@ window.Runicore = (function () {
       if (!swipeState || e.pointerId !== swipeState.id) return;
       const dx = e.clientX - swipeState.x;
       const dy = e.clientY - swipeState.y;
-      if (Math.abs(dx) > 20 && Math.abs(dx) > Math.abs(dy)) {
+      if (Math.abs(dy) > 20 && Math.abs(dy) > Math.abs(dx)) {
         try { gridView.setPointerCapture(e.pointerId); } catch (err) {}
       }
     });
@@ -861,11 +863,11 @@ window.Runicore = (function () {
       const dx = e.clientX - st.x;
       const dy = e.clientY - st.y;
       const dt = Date.now() - st.t;
-      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2 && dt < 900) {
+      if (Math.abs(dy) >= 40 && Math.abs(dy) > Math.abs(dx) * 1.2 && dt < 900) {
         suppressGridClick = true;
         clearTimeout(suppressTimer);
         suppressTimer = setTimeout(() => { suppressGridClick = false; }, 120);
-        stepMonth(dx < 0 ? -1 : 1, true);
+        stepMonth(dy > 0 ? -1 : 1, true);
       }
     }
     gridView.addEventListener('pointerup', finishSwipe);

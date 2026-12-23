@@ -336,7 +336,7 @@ h1 {
 }
 .cal-grid-view {
   position: relative; overflow: hidden;
-  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  touch-action: pan-x; user-select: none; -webkit-user-select: none;
 }
 .cal-grid { gap: 2px 0; }
 .cal-grid-ghost {
