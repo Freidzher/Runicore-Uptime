@@ -471,15 +471,22 @@ window.Runicore = (function () {
     monthWrap.append(monthBtn, pop);
 
     const MODE_BUTTONS = [['day', 'день'], ['week', 'неделя'], ['month', 'месяц'], ['year', 'год'], ['all', 'все']];
-    function arrowSvg(dir) {
-      const d = dir === 'prev' ? 'M6.5 14.5 12 9l5.5 5.5' : 'M6.5 9.5 12 15l5.5-5.5';
+    function chevronSvg(d) {
       return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+    }
+    // Horizontal chevrons for the year picker (left = previous year, right = next year).
+    function arrowSvg(dir) {
+      return chevronSvg(dir === 'prev' ? 'M14.5 6.5 9 12l5.5 5.5' : 'M9.5 6.5 15 12l-5.5 5.5');
+    }
+    // Month navigation uses vertical chevrons: up = older month, down = newer month.
+    function monthArrowSvg(dir) {
+      return chevronSvg(dir === 'prev' ? 'M6.5 14.5 12 9l5.5 5.5' : 'M6.5 9.5 12 15l5.5-5.5');
     }
     function makeArrowBtn(dir) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'cal-nav-btn';
-      b.innerHTML = arrowSvg(dir);
+      b.innerHTML = monthArrowSvg(dir);
       b.setAttribute('aria-label', dir === 'prev' ? 'Предыдущий месяц' : 'Следующий месяц');
       b.addEventListener('click', () => stepMonth(dir === 'prev' ? -1 : 1));
       return b;
@@ -749,23 +756,26 @@ window.Runicore = (function () {
       return ghost;
     }
 
-    function runGridSlide(ghost, delta) {
+    function runGridSlide(ghost, delta, motion) {
       if (!ghost || !grid.animate || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
         if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
         if (gridGhost === ghost) gridGhost = null;
         return;
       }
-      // Older month (delta < 0) slides down and the new grid enters from above;
-      // newer month (delta > 0) slides up and enters from below.
-      const outY = delta < 0 ? '100%' : '-100%';
-      const inY = delta < 0 ? '-100%' : '100%';
+      // Default (arrows / vertical swipe): older month slides down and enters from above;
+      // newer month slides up and enters from below. Horizontal fallback swipes use X.
+      const axis = (motion && motion.axis) || 'y';
+      const oldDir = (motion && motion.oldDir) || (delta < 0 ? 1 : -1);
+      const prop = axis === 'x' ? 'X' : 'Y';
+      const outT = 'translate' + prop + '(' + (oldDir * 100) + '%)';
+      const inT = 'translate' + prop + '(' + (-oldDir * 100) + '%)';
       const timing = { duration: 240, easing: 'cubic-bezier(.22,.61,.36,1)' };
       const a1 = ghost.animate(
-        [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(' + outY + ')', opacity: 0 }],
+        [{ transform: 'translate' + prop + '(0%)', opacity: 1 }, { transform: outT, opacity: 0 }],
         timing
       );
       const a2 = grid.animate(
-        [{ transform: 'translateY(' + inY + ')', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }],
+        [{ transform: inT, opacity: 0 }, { transform: 'translate' + prop + '(0%)', opacity: 1 }],
         timing
       );
       gridAnims = [a1, a2];
@@ -782,7 +792,7 @@ window.Runicore = (function () {
       renderGrid();
     }
 
-    function stepMonth(delta, animate) {
+    function stepMonth(delta, animate, motion) {
       const b = bounds();
       const cur = ymValue(viewYear, viewMonth);
       const next = Math.max(ymValue(b.minY, b.minM), Math.min(ymValue(b.maxY, b.maxM), cur + delta));
@@ -795,7 +805,7 @@ window.Runicore = (function () {
       modeMenuOpen = false;
       renderHeader();
       renderGrid();
-      if (doAnim) runGridSlide(gridGhost, delta);
+      if (doAnim) runGridSlide(gridGhost, delta, motion);
     }
 
     function setMode(m) {
@@ -841,8 +851,10 @@ window.Runicore = (function () {
       }
     });
 
-    // Vertical swipe over the day grid: down = older month, up = newer month.
-    // Works with both touch (pointerType=touch) and mouse drag on desktop.
+    // Swipe over the day grid:
+    //   vertical   top -> bottom = older month, bottom -> top = newer month;
+    //   horizontal (compat) left -> right = newer month, right -> left = older month.
+    // Works with touch (pointerType=touch) and mouse drag on desktop.
     gridView.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target.closest && e.target.closest('.cal-grid-ghost')) return;
@@ -852,7 +864,7 @@ window.Runicore = (function () {
       if (!swipeState || e.pointerId !== swipeState.id) return;
       const dx = e.clientX - swipeState.x;
       const dy = e.clientY - swipeState.y;
-      if (Math.abs(dy) > 20 && Math.abs(dy) > Math.abs(dx)) {
+      if (Math.abs(dx) > 20 || Math.abs(dy) > 20) {
         try { gridView.setPointerCapture(e.pointerId); } catch (err) {}
       }
     });
@@ -863,12 +875,23 @@ window.Runicore = (function () {
       const dx = e.clientX - st.x;
       const dy = e.clientY - st.y;
       const dt = Date.now() - st.t;
-      if (Math.abs(dy) >= 40 && Math.abs(dy) > Math.abs(dx) * 1.2 && dt < 900) {
-        suppressGridClick = true;
-        clearTimeout(suppressTimer);
-        suppressTimer = setTimeout(() => { suppressGridClick = false; }, 120);
-        stepMonth(dy > 0 ? -1 : 1, true);
+      if (dt >= 900) return;
+      let delta = 0;
+      let motion = null;
+      if (Math.abs(dy) >= 40 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+        // Top -> bottom = older (-1), bottom -> top = newer (+1).
+        delta = dy > 0 ? -1 : 1;
+        motion = { axis: 'y', oldDir: dy > 0 ? 1 : -1 };
+      } else if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        // Left -> right = newer (+1), right -> left = older (-1).
+        delta = dx > 0 ? 1 : -1;
+        motion = { axis: 'x', oldDir: dx > 0 ? 1 : -1 };
       }
+      if (!delta) return;
+      suppressGridClick = true;
+      clearTimeout(suppressTimer);
+      suppressTimer = setTimeout(() => { suppressGridClick = false; }, 120);
+      stepMonth(delta, true, motion);
     }
     gridView.addEventListener('pointerup', finishSwipe);
     gridView.addEventListener('pointercancel', () => { swipeState = null; });
