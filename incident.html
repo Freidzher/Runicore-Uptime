@@ -22,6 +22,13 @@
     /* Keep the flag/icon and the name together (no split line breaks) */
     #evtTitle .svc-name-wrap { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
     #evtTitle .svc-name { white-space: nowrap; }
+    /* Server title is a link to the server page */
+    #evtTitle .evt-title-link {
+      display: inline-flex; align-items: center;
+      color: inherit; text-decoration: none; cursor: pointer;
+      transition: filter .2s;
+    }
+    #evtTitle .evt-title-link:hover { filter: drop-shadow(0 0 10px rgba(0, 255, 136, .55)); }
     /* Label badges under the title */
     .evt-labels { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 18px; }
     .evt-lb {
@@ -73,24 +80,7 @@
     .comment-head b { color: #52f099; font-size: .9rem; }
     .comment-time { color: var(--muted); font-size: .78rem; }
     .comment-body { font-size: .92rem; line-height: 1.5; white-space: pre-line; word-break: break-word; }
-    .service-links-title {
-      display: inline-flex; align-items: center; gap: 7px;
-      background: rgba(46, 204, 113, 0.08); border: 1px solid var(--border);
-      color: var(--text); border-radius: 10px; padding: 8px 14px;
-      font-family: inherit; font-weight: 700; font-size: .9rem; cursor: pointer;
-      margin: 18px 0 10px;
-      transition: background .2s, border-color .2s, color .2s;
-    }
-    .service-links-title:hover {
-      background: rgba(46, 204, 113, 0.16); border-color: rgba(46, 204, 113, .5); color: #52f099;
-    }
-    .service-links-title:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
-    .service-links-arrow {
-      display: inline-block; font-size: .78rem; color: var(--muted);
-      transition: transform .2s, color .2s;
-    }
-    .service-links-title.open .service-links-arrow { transform: rotate(90deg); }
-    .service-links-title:hover .service-links-arrow { color: inherit; }
+    .service-links-title { font-weight: 700; font-size: .95rem; margin: 18px 0 10px; }
     .service-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
     .service-btn {
       display: inline-flex; align-items: center; gap: 8px;
@@ -99,15 +89,6 @@
       padding: 10px 16px; font-size: .85rem; font-weight: 600; transition: background .2s, border-color .2s;
     }
     .service-btn:hover { background: rgba(46, 204, 113, 0.2); border-color: rgba(46, 204, 113, .5); }
-    /* Servers are not services: bright-green border distinguishes them from service buttons */
-    .service-btn.server-btn {
-      border-color: var(--ok); color: var(--ok);
-      box-shadow: 0 0 12px -5px rgba(0, 255, 136, .55);
-    }
-    .service-btn.server-btn:hover {
-      border-color: var(--ok); background: rgba(0, 255, 136, 0.16);
-      box-shadow: 0 0 14px -4px rgba(0, 255, 136, .7);
-    }
     .service-btn .ev-fav { width: 18px; height: 18px; border-radius: 4px; }
     .service-btn .ev-fav.emoji { width: auto; height: auto; font-size: 16px; line-height: 1; -webkit-text-fill-color: initial; }
     /* Service buttons sit at the bottom — tighten the gap to the footer */
@@ -125,15 +106,13 @@
       <div class="meta" id="evtMeta"></div>
       <div class="desc" id="evtDesc"></div>
     </div>
-    <button type="button" class="service-links-title open" id="serviceLinksTitle" aria-expanded="true" aria-controls="serviceLinks" style="display:none">
-      <span class="service-links-arrow" aria-hidden="true">▸</span><span id="serviceLinksLabel">Затронуто сервисов (0):</span>
-    </button>
+    <div class="service-links-title" id="serviceLinksTitle" style="display:none">Затронуто сервисов (0):</div>
     <div class="service-links" id="serviceLinks" style="display:none"></div>
     <footer>© 2024–<span id="year"></span> Runicore. Все права защищены.</footer>
   </div>
 
   <script src="assets/js/common.js?v=53"></script>
-  <script src="assets/js/incident.js?v=29"></script>
+  <script src="assets/js/incident.js?v=30"></script>
   <script src="assets/js/snow.js?v=1" defer></script>
 </body>
 </html>

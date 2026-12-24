@@ -8,10 +8,8 @@
   const commentsEl = document.getElementById('evtComments');
   const linksEl = document.getElementById('serviceLinks');
   const linksTitleEl = document.getElementById('serviceLinksTitle');
-  const linksLabelEl = document.getElementById('serviceLinksLabel');
   const labelsEl = document.getElementById('evtLabels');
-  let linksOpen = true;
-  const { fmtTs, fmtDuration, modeOf, liveMinutes, setFooterYear, fetchJson, esc, EMOJI_RE, isServerEntry, countAffectedServices } = window.Runicore;
+  const { fmtTs, fmtDuration, modeOf, liveMinutes, setFooterYear, fetchJson, esc, EMOJI_RE, isServerEntry } = window.Runicore;
 
   setFooterYear();
 
@@ -37,14 +35,21 @@
   }
 
   // Title: names of the main (isGroup) services; fallback to all affected ones.
+  // Server names are clickable links to their server page.
   function renderTitle(affected, sumBySlug) {
     const heads = affected.filter((e) => sumBySlug[e.slug] && sumBySlug[e.slug].isGroup);
     const titleEntries = heads.length ? heads : affected;
     // Keep icon and name unbreakable on mobile.
     titleEl.innerHTML = titleEntries
-      .map((e) =>
-        '<span class="svc-name-wrap">' + svcIconHtml(e, sumBySlug) +
-        '<span class="svc-name">' + esc(cleanName(e, sumBySlug)) + '</span></span>')
+      .map((e) => {
+        const inner = '<span class="svc-name-wrap">' + svcIconHtml(e, sumBySlug) +
+          '<span class="svc-name">' + esc(cleanName(e, sumBySlug)) + '</span></span>';
+        if (isServerEntry(e, sumBySlug)) {
+          return '<a class="evt-title-link" href="site.html?site=' +
+            encodeURIComponent(e.slug) + '" title="Перейти к серверу">' + inner + '</a>';
+        }
+        return inner;
+      })
       .join('<span class="title-sep">, </span>');
     document.title = titleEntries.map((e) => cleanName(e, sumBySlug)).join(', ') + ' — Событие — Runicore';
   }
@@ -107,45 +112,31 @@
     descEl.style.display = duplicatesMeta ? 'none' : '';
   }
 
-  // Buttons for all affected services and servers at the bottom.
-  // Servers (group heads) go first with a bright-green border; services follow.
+  // Buttons for affected services at the bottom. Servers are shown as the
+  // clickable page title instead, so they are not repeated here.
   function renderServiceLinks(affected, sumBySlug) {
     if (!linksEl) return;
     linksEl.innerHTML = '';
     const seen = new Set();
     const entries = [];
     for (const e of affected) {
-      if (!e.slug || seen.has(e.slug)) continue;
+      if (!e.slug || seen.has(e.slug) || isServerEntry(e, sumBySlug)) continue;
       seen.add(e.slug);
       entries.push(e);
     }
-    const ordered = entries.filter((e) => isServerEntry(e, sumBySlug))
-      .concat(entries.filter((e) => !isServerEntry(e, sumBySlug)));
-    for (const e of ordered) {
+    for (const e of entries) {
       const a = document.createElement('a');
-      a.className = 'service-btn' + (isServerEntry(e, sumBySlug) ? ' server-btn' : '');
+      a.className = 'service-btn';
       a.href = 'site.html?site=' + encodeURIComponent(e.slug);
       a.innerHTML = svcIconHtml(e, sumBySlug) + '<span>' + esc(cleanName(e, sumBySlug)) + '</span>';
       linksEl.appendChild(a);
     }
-    const serviceCount = countAffectedServices(entries, sumBySlug);
-    linksOpen = true;
+    const serviceCount = entries.length;
     linksEl.style.display = entries.length ? '' : 'none';
     if (linksTitleEl) {
-      if (linksLabelEl) linksLabelEl.textContent = 'Затронуто сервисов (' + serviceCount + '):';
-      linksTitleEl.classList.toggle('open', linksOpen);
-      linksTitleEl.setAttribute('aria-expanded', linksOpen ? 'true' : 'false');
+      linksTitleEl.textContent = 'Затронуто сервисов (' + serviceCount + '):';
       linksTitleEl.style.display = entries.length ? '' : 'none';
     }
-  }
-
-  if (linksTitleEl && linksEl) {
-    linksTitleEl.addEventListener('click', () => {
-      linksOpen = !linksOpen;
-      linksEl.style.display = (linksOpen && linksEl.children.length) ? '' : 'none';
-      linksTitleEl.classList.toggle('open', linksOpen);
-      linksTitleEl.setAttribute('aria-expanded', linksOpen ? 'true' : 'false');
-    });
   }
 
   // Admin comments from GitHub Issues (api/issue-comments.json), newest first.
