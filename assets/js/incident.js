@@ -8,7 +8,9 @@
   const commentsEl = document.getElementById('evtComments');
   const linksEl = document.getElementById('serviceLinks');
   const linksTitleEl = document.getElementById('serviceLinksTitle');
+  const linksLabelEl = document.getElementById('serviceLinksLabel');
   const labelsEl = document.getElementById('evtLabels');
+  let linksOpen = true;
   const { fmtTs, fmtDuration, modeOf, liveMinutes, setFooterYear, fetchJson, esc, EMOJI_RE, isServerEntry, countAffectedServices } = window.Runicore;
 
   setFooterYear();
@@ -127,11 +129,23 @@
       linksEl.appendChild(a);
     }
     const serviceCount = countAffectedServices(entries, sumBySlug);
+    linksOpen = true;
     linksEl.style.display = entries.length ? '' : 'none';
     if (linksTitleEl) {
-      linksTitleEl.textContent = 'Затронуто сервисов (' + serviceCount + '):';
+      if (linksLabelEl) linksLabelEl.textContent = 'Затронуто сервисов (' + serviceCount + '):';
+      linksTitleEl.classList.toggle('open', linksOpen);
+      linksTitleEl.setAttribute('aria-expanded', linksOpen ? 'true' : 'false');
       linksTitleEl.style.display = entries.length ? '' : 'none';
     }
+  }
+
+  if (linksTitleEl && linksEl) {
+    linksTitleEl.addEventListener('click', () => {
+      linksOpen = !linksOpen;
+      linksEl.style.display = (linksOpen && linksEl.children.length) ? '' : 'none';
+      linksTitleEl.classList.toggle('open', linksOpen);
+      linksTitleEl.setAttribute('aria-expanded', linksOpen ? 'true' : 'false');
+    });
   }
 
   // Admin comments from GitHub Issues (api/issue-comments.json), newest first.
