@@ -168,6 +168,19 @@ window.Runicore = (function () {
     return n;
   }
 
+  // Sort entries in the same order as the "Все сервисы" list (summary.json).
+  function sortBySummary(entries, sumBySlug) {
+    const order = new Map();
+    let i = 0;
+    for (const slug of Object.keys(sumBySlug || {})) order.set(slug, i++);
+    return (entries || []).slice().sort((a, b) => {
+      const ai = a && order.has(a.slug) ? order.get(a.slug) : Infinity;
+      const bi = b && order.has(b.slug) ? order.get(b.slug) : Infinity;
+      if (ai !== bi) return ai - bi;
+      return 0;
+    });
+  }
+
   // Group events by issue_number: the group head goes first, the rest are
   // affected services of the same incident.
   function groupByIssue(entries, sumBySlug) {
@@ -189,7 +202,7 @@ window.Runicore = (function () {
         if (am !== bm) return bm - am;
         return (a.opened || '').localeCompare(b.opened || '');
       });
-      return { key: k, main: arr[0], others: arr.slice(1) };
+      return { key: k, main: arr[0], others: sortBySummary(arr.slice(1), sumBySlug) };
     });
   }
 
@@ -998,5 +1011,5 @@ window.Runicore = (function () {
     return LABEL_SHORT[mode] || (mode ? mode[0].toUpperCase() + mode.slice(1) : 'Сбой');
   }
 
-  return { EMOJI_RE, esc, fmtTs, pluralMin, fmtDuration, modeOf, statusText, liveMinutes, labelPrefix, incidentCard, eventIconHtml, eventGroupKey, isServerEntry, countAffectedServices, groupByIssue, renderEventGroup, enforceCompact, setFooterYear, fetchJson, renderPager, dataTimestamp, renderUpdated, mskDayKey, createPastCalendar };
+  return { EMOJI_RE, esc, fmtTs, pluralMin, fmtDuration, modeOf, statusText, liveMinutes, labelPrefix, incidentCard, eventIconHtml, eventGroupKey, isServerEntry, countAffectedServices, sortBySummary, groupByIssue, renderEventGroup, enforceCompact, setFooterYear, fetchJson, renderPager, dataTimestamp, renderUpdated, mskDayKey, createPastCalendar };
 })();

@@ -9,7 +9,7 @@
   const linksEl = document.getElementById('serviceLinks');
   const linksTitleEl = document.getElementById('serviceLinksTitle');
   const labelsEl = document.getElementById('evtLabels');
-  const { fmtTs, fmtDuration, modeOf, liveMinutes, setFooterYear, fetchJson, esc, EMOJI_RE, isServerEntry } = window.Runicore;
+  const { fmtTs, fmtDuration, modeOf, liveMinutes, setFooterYear, fetchJson, esc, EMOJI_RE, isServerEntry, sortBySummary } = window.Runicore;
 
   setFooterYear();
 
@@ -39,7 +39,7 @@
   // the affected services below), spaced by the title flex gap.
   function renderTitle(affected, sumBySlug) {
     const heads = affected.filter((e) => sumBySlug[e.slug] && sumBySlug[e.slug].isGroup);
-    const titleEntries = heads.length ? heads : affected;
+    const titleEntries = sortBySummary(heads.length ? heads : affected, sumBySlug);
     // Keep icon and name unbreakable on mobile.
     titleEl.innerHTML = titleEntries
       .map((e) => {
@@ -126,7 +126,8 @@
       seen.add(e.slug);
       entries.push(e);
     }
-    for (const e of entries) {
+    const ordered = sortBySummary(entries, sumBySlug);
+    for (const e of ordered) {
       const a = document.createElement('a');
       a.className = 'service-btn';
       a.href = 'site.html?site=' + encodeURIComponent(e.slug);
