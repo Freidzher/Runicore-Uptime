@@ -35,22 +35,24 @@
   }
 
   // Title: names of the main (isGroup) services; fallback to all affected ones.
-  // Server names are clickable links to their server page.
+  // Server names are rendered as clickable buttons (same .service-btn style as
+  // the affected services below), separated by commas.
   function renderTitle(affected, sumBySlug) {
     const heads = affected.filter((e) => sumBySlug[e.slug] && sumBySlug[e.slug].isGroup);
     const titleEntries = heads.length ? heads : affected;
     // Keep icon and name unbreakable on mobile.
     titleEl.innerHTML = titleEntries
       .map((e) => {
-        const inner = '<span class="svc-name-wrap">' + svcIconHtml(e, sumBySlug) +
-          '<span class="svc-name">' + esc(cleanName(e, sumBySlug)) + '</span></span>';
+        const inner = svcIconHtml(e, sumBySlug) +
+          '<span>' + esc(cleanName(e, sumBySlug)) + '</span>';
         if (isServerEntry(e, sumBySlug)) {
-          return '<a class="evt-title-link" href="site.html?site=' +
-            encodeURIComponent(e.slug) + '" title="Перейти к серверу">' + inner + '</a>';
+          return '<a class="service-btn evt-title-btn" href="site.html?site=' +
+            encodeURIComponent(e.slug) + '">' + inner + '</a>';
         }
-        return inner;
+        return '<span class="svc-name-wrap">' + svcIconHtml(e, sumBySlug) +
+          '<span class="svc-name">' + esc(cleanName(e, sumBySlug)) + '</span></span>';
       })
-      .join('<span class="title-sep">, </span>');
+      .join('<span class="title-sep">,</span>');
     document.title = titleEntries.map((e) => cleanName(e, sumBySlug)).join(', ') + ' — Событие — Runicore';
   }
 
