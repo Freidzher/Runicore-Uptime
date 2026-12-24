@@ -36,7 +36,7 @@
 
   // Title: names of the main (isGroup) services; fallback to all affected ones.
   // Server names are rendered as clickable buttons (same .service-btn style as
-  // the affected services below), separated by commas.
+  // the affected services below), spaced by the title flex gap.
   function renderTitle(affected, sumBySlug) {
     const heads = affected.filter((e) => sumBySlug[e.slug] && sumBySlug[e.slug].isGroup);
     const titleEntries = heads.length ? heads : affected;
@@ -52,7 +52,7 @@
         return '<span class="svc-name-wrap">' + svcIconHtml(e, sumBySlug) +
           '<span class="svc-name">' + esc(cleanName(e, sumBySlug)) + '</span></span>';
       })
-      .join('<span class="title-sep">,</span>');
+      .join('');
     document.title = titleEntries.map((e) => cleanName(e, sumBySlug)).join(', ') + ' — Событие — Runicore';
   }
 
