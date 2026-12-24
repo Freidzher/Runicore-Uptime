@@ -123,7 +123,7 @@
       .sort((a, b) => ((b.main.issue_number || 0) - (a.main.issue_number || 0)));
     incEl.innerHTML = '';
     const incTitleEl = document.getElementById('incTitle');
-    incTitleEl.textContent = '⚡️ Активные события' + (openList.length ? ' (' + openList.length + ')' : '');
+    incTitleEl.textContent = '⚡️ Активные события' + (openGroups.length ? ' (' + openGroups.length + ')' : '');
     incTitleEl.style.display = openGroups.length ? '' : 'none';
     for (const g of openGroups) renderEventGroup(incEl, g, true, sumBySlug, byIssue);
     enforceCompact(incEl);
@@ -164,7 +164,8 @@
     allPastGroups = groupByIssue(list, sumBySlug)
       .sort((a, b) => ((b.main.issue_number || 0) - (a.main.issue_number || 0)));
     const pastTitleEl = document.getElementById('pastTitle');
-    if (pastTitleEl) pastTitleEl.textContent = '✅ Прошлые события (' + list.length + ')';
+    // One issue/group = one event, not one card per affected service.
+    if (pastTitleEl) pastTitleEl.textContent = '✅ Прошлые события (' + allPastGroups.length + ')';
     if (resetPage) pastPage = 1;
     renderPast();
   }

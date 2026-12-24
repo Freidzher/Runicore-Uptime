@@ -10,7 +10,7 @@
   <link rel="icon" sizes="96x96" type="image/png" href="assets/icons/favicon-96x96.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="assets/manifest.json">
-  <link rel="stylesheet" href="assets/css/status.css?v=45">
+  <link rel="stylesheet" href="assets/css/status.css?v=46">
   <title>Событие — Runicore</title>
   <style>
     /* Incident page styles */
@@ -82,6 +82,15 @@
       padding: 10px 16px; font-size: .85rem; font-weight: 600; transition: background .2s, border-color .2s;
     }
     .service-btn:hover { background: rgba(46, 204, 113, 0.2); border-color: rgba(46, 204, 113, .5); }
+    /* Servers are not services: bright-green border distinguishes them from service buttons */
+    .service-btn.server-btn {
+      border-color: var(--ok); color: var(--ok);
+      box-shadow: 0 0 12px -5px rgba(0, 255, 136, .55);
+    }
+    .service-btn.server-btn:hover {
+      border-color: var(--ok); background: rgba(0, 255, 136, 0.16);
+      box-shadow: 0 0 14px -4px rgba(0, 255, 136, .7);
+    }
     .service-btn .ev-fav { width: 18px; height: 18px; border-radius: 4px; }
     .service-btn .ev-fav.emoji { width: auto; height: auto; font-size: 16px; line-height: 1; -webkit-text-fill-color: initial; }
     /* Service buttons sit at the bottom — tighten the gap to the footer */
@@ -99,13 +108,13 @@
       <div class="meta" id="evtMeta"></div>
       <div class="desc" id="evtDesc"></div>
     </div>
-    <div class="service-links-title" id="serviceLinksTitle" style="display:none">Затронутые сервисы:</div>
+    <div class="service-links-title" id="serviceLinksTitle" style="display:none">Затронуто сервисов (0):</div>
     <div class="service-links" id="serviceLinks" style="display:none"></div>
     <footer>© 2024–<span id="year"></span> Runicore. Все права защищены.</footer>
   </div>
 
-  <script src="assets/js/common.js?v=52"></script>
-  <script src="assets/js/incident.js?v=27"></script>
+  <script src="assets/js/common.js?v=53"></script>
+  <script src="assets/js/incident.js?v=28"></script>
   <script src="assets/js/snow.js?v=1" defer></script>
 </body>
 </html>

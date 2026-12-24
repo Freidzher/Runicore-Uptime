@@ -143,16 +143,38 @@ window.Runicore = (function () {
     return emoji ? '<span class="ev-fav emoji">' + emoji + '</span>' : '';
   }
 
+  // One logical event: event_id links sibling issues of the same outage,
+  // otherwise the issue number is the event key.
+  function eventGroupKey(e) {
+    return e.event_id ? ('e:' + e.event_id)
+      : ((e.issue_number != null) ? ('#' + e.issue_number) : ('s:' + (e.slug || '')));
+  }
+
+  // Servers are the group heads (isGroup); they are not counted as services.
+  function isServerEntry(e, sumBySlug) {
+    const svc = sumBySlug && e && sumBySlug[e.slug];
+    return !!(svc && svc.isGroup);
+  }
+
+  // Unique affected services of an event, excluding servers.
+  function countAffectedServices(entries, sumBySlug) {
+    const seen = new Set();
+    let n = 0;
+    for (const e of entries || []) {
+      if (!e || !e.slug || seen.has(e.slug)) continue;
+      seen.add(e.slug);
+      if (!isServerEntry(e, sumBySlug)) n += 1;
+    }
+    return n;
+  }
+
   // Group events by issue_number: the group head goes first, the rest are
   // affected services of the same incident.
   function groupByIssue(entries, sumBySlug) {
     const map = new Map();
     const order = [];
     for (const e of entries) {
-      // event_id groups siblings that have separate issues/links but belong to
-      // the same outage; otherwise fall back to the issue number.
-      const k = e.event_id ? ('e:' + e.event_id)
-        : ((e.issue_number != null) ? ('#' + e.issue_number) : ('s:' + (e.slug || '')));
+      const k = eventGroupKey(e);
       if (!map.has(k)) { map.set(k, []); order.push(k); }
       map.get(k).push(e);
     }
@@ -192,7 +214,8 @@ window.Runicore = (function () {
     arrow.className = 'evt-notch-arrow';
     arrow.textContent = '▸';
     const label = document.createElement('span');
-    label.textContent = 'Затронуто сервисов: ' + (group.others.length + 1);
+    // Servers (group heads) are not services — count only affected services.
+    label.textContent = 'Затронуто сервисов: ' + countAffectedServices([group.main].concat(group.others), sumBySlug);
     notch.appendChild(arrow);
     notch.appendChild(label);
 
@@ -431,7 +454,9 @@ window.Runicore = (function () {
     let earliestDay = null;
     let mode = (opts && opts.defaultMode) || 'week';
     const initialToday = mskDayKey(Date.now());
-    let selectedDay = initialToday;
+    let selectedFrom = initialToday;
+    let selectedTo = initialToday;
+    let rangePick = null;
     let viewYear = Number(initialToday.slice(0, 4));
     let viewMonth = Number(initialToday.slice(5, 7));
     let popOpen = false;
@@ -563,7 +588,7 @@ window.Runicore = (function () {
     function todayKey() { return mskDayKey(Date.now()); }
     function currentRange() {
       if (mode === 'all') return null;
-      if (mode === 'day') return { from: selectedDay, to: selectedDay };
+      if (mode === 'day' || mode === 'range') return { from: selectedFrom, to: selectedTo };
       // Rolling windows ending today: never include future (nonexistent) days.
       const today = todayKey();
       if (mode === 'week') return { from: addDays(today, -7), to: today };
@@ -645,11 +670,13 @@ window.Runicore = (function () {
       const nextDisabled = cur >= ymValue(b.maxY, b.maxM);
       for (const btn of [prevInlineBtn, prevMonthBtn]) btn.disabled = prevDisabled;
       for (const btn of [nextInlineBtn, nextMonthBtn]) btn.disabled = nextDisabled;
+      let activeLabel = 'период';
       for (const [m, label] of MODE_BUTTONS) {
         modeBtnMap[m].classList.toggle('active', m === mode);
         modePopMap[m].classList.toggle('active', m === mode);
-        if (m === mode) modeBtnLabel.textContent = label;
+        if (m === mode) activeLabel = label;
       }
+      modeBtnLabel.textContent = activeLabel;
       modeBtn.classList.toggle('open', modeMenuOpen);
       modeBtn.setAttribute('aria-expanded', modeMenuOpen ? 'true' : 'false');
       modePop.hidden = !modeMenuOpen;
@@ -695,7 +722,10 @@ window.Runicore = (function () {
         if (key === today) cell.classList.add('today');
         if (key > today) { cell.classList.add('future'); cell.disabled = true; }
         if (earliestDay && key < earliestDay) cell.classList.add('nodata');
-        if (mode === 'day' && key === selectedDay) cell.classList.add('selected');
+        if ((mode === 'day' || mode === 'range') && r && key >= r.from && key <= r.to) {
+          if (key === selectedFrom || key === selectedTo) cell.classList.add('selected');
+          else cell.classList.add('in-range');
+        }
         if ((mode === 'week' || mode === 'month' || mode === 'year') && r && key >= r.from && key <= r.to) cell.classList.add('in-range');
         const num = document.createElement('span');
         num.className = 'cal-num';
@@ -723,8 +753,19 @@ window.Runicore = (function () {
         cell.setAttribute('aria-label', cell.title);
         if (!cell.disabled) {
           cell.addEventListener('click', () => {
-            selectedDay = key;
-            mode = 'day';
+            if (suppressGridClick) return;
+            // First click sets the start of a range, second click sets the end.
+            // A click after a completed range starts a new range.
+            if (mode === 'range' && rangePick) {
+              selectedFrom = rangePick <= key ? rangePick : key;
+              selectedTo = rangePick <= key ? key : rangePick;
+              rangePick = null;
+            } else {
+              selectedFrom = key;
+              selectedTo = key;
+              rangePick = key;
+            }
+            mode = 'range';
             renderAll();
             emit();
           });
@@ -809,10 +850,13 @@ window.Runicore = (function () {
     }
 
     function setMode(m) {
+      rangePick = null;
       if (m === 'day' || m === 'week' || m === 'month' || m === 'year') {
-        selectedDay = todayKey();
-        viewYear = Number(selectedDay.slice(0, 4));
-        viewMonth = Number(selectedDay.slice(5, 7));
+        const today = todayKey();
+        selectedFrom = today;
+        selectedTo = today;
+        viewYear = Number(today.slice(0, 4));
+        viewMonth = Number(today.slice(5, 7));
       }
       mode = m;
       popOpen = false;
@@ -852,18 +896,28 @@ window.Runicore = (function () {
     });
 
     // Swipe over the day grid:
-    //   vertical   top -> bottom = older month, bottom -> top = newer month;
-    //   horizontal (compat) left -> right = older month, right -> left = newer month.
-    // Works with touch (pointerType=touch) and mouse drag on desktop.
+    //   mouse: vertical down = older, up = newer; horizontal left -> right = older, right -> left = newer.
+    //   touch: horizontal only (left -> right = older, right -> left = newer);
+    //          vertical gestures are left to the browser for page scrolling.
     gridView.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target.closest && e.target.closest('.cal-grid-ghost')) return;
-      swipeState = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now() };
+      swipeState = {
+        id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(),
+        touch: e.pointerType === 'touch',
+      };
     });
     gridView.addEventListener('pointermove', (e) => {
       if (!swipeState || e.pointerId !== swipeState.id) return;
       const dx = e.clientX - swipeState.x;
       const dy = e.clientY - swipeState.y;
+      if (swipeState.touch) {
+        // Only horizontal touch swipes are captured; vertical touch scrolls the page.
+        if (Math.abs(dx) > 20 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          try { gridView.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        return;
+      }
       if (Math.abs(dx) > 20 || Math.abs(dy) > 20) {
         try { gridView.setPointerCapture(e.pointerId); } catch (err) {}
       }
@@ -878,7 +932,14 @@ window.Runicore = (function () {
       if (dt >= 900) return;
       let delta = 0;
       let motion = null;
-      if (Math.abs(dy) >= 40 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+      if (st.touch) {
+        // Phones: horizontal swipe only. Vertical swipes never change the month.
+        if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          // Left -> right = older (-1), right -> left = newer (+1).
+          delta = dx > 0 ? -1 : 1;
+          motion = { axis: 'x', oldDir: dx > 0 ? 1 : -1 };
+        }
+      } else if (Math.abs(dy) >= 40 && Math.abs(dy) > Math.abs(dx) * 1.2) {
         // Top -> bottom = older (-1), bottom -> top = newer (+1).
         delta = dy > 0 ? -1 : 1;
         motion = { axis: 'y', oldDir: dy > 0 ? 1 : -1 };
@@ -911,6 +972,7 @@ window.Runicore = (function () {
         dayLabels = new Map();
         dayCounts = new Map();
         earliestDay = null;
+        const seenEvents = new Set();
         for (const e of events) {
           const key = mskDayKey(e.opened);
           if (!key) continue;
@@ -918,7 +980,12 @@ window.Runicore = (function () {
           if (!dayLabels.has(key)) dayLabels.set(key, new Set());
           const set = dayLabels.get(key);
           for (const lb of eventLabels(e)) set.add(lb);
-          dayCounts.set(key, (dayCounts.get(key) || 0) + 1);
+          // One event = one issue/group, regardless of affected services.
+          const gk = key + '|' + eventGroupKey(e);
+          if (!seenEvents.has(gk)) {
+            seenEvents.add(gk);
+            dayCounts.set(key, (dayCounts.get(key) || 0) + 1);
+          }
         }
         renderAll();
       },
@@ -931,5 +998,5 @@ window.Runicore = (function () {
     return LABEL_SHORT[mode] || (mode ? mode[0].toUpperCase() + mode.slice(1) : 'Сбой');
   }
 
-  return { EMOJI_RE, esc, fmtTs, pluralMin, fmtDuration, modeOf, statusText, liveMinutes, labelPrefix, incidentCard, eventIconHtml, groupByIssue, renderEventGroup, enforceCompact, setFooterYear, fetchJson, renderPager, dataTimestamp, renderUpdated, mskDayKey, createPastCalendar };
+  return { EMOJI_RE, esc, fmtTs, pluralMin, fmtDuration, modeOf, statusText, liveMinutes, labelPrefix, incidentCard, eventIconHtml, eventGroupKey, isServerEntry, countAffectedServices, groupByIssue, renderEventGroup, enforceCompact, setFooterYear, fetchJson, renderPager, dataTimestamp, renderUpdated, mskDayKey, createPastCalendar };
 })();

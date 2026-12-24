@@ -9,7 +9,7 @@
   const linksEl = document.getElementById('serviceLinks');
   const linksTitleEl = document.getElementById('serviceLinksTitle');
   const labelsEl = document.getElementById('evtLabels');
-  const { fmtTs, fmtDuration, modeOf, liveMinutes, setFooterYear, fetchJson, esc, EMOJI_RE } = window.Runicore;
+  const { fmtTs, fmtDuration, modeOf, liveMinutes, setFooterYear, fetchJson, esc, EMOJI_RE, isServerEntry, countAffectedServices } = window.Runicore;
 
   setFooterYear();
 
@@ -105,22 +105,33 @@
     descEl.style.display = duplicatesMeta ? 'none' : '';
   }
 
-  // Buttons for all affected services (including subgroups) at the bottom.
+  // Buttons for all affected services and servers at the bottom.
+  // Servers (group heads) go first with a bright-green border; services follow.
   function renderServiceLinks(affected, sumBySlug) {
     if (!linksEl) return;
     linksEl.innerHTML = '';
     const seen = new Set();
+    const entries = [];
     for (const e of affected) {
       if (!e.slug || seen.has(e.slug)) continue;
       seen.add(e.slug);
+      entries.push(e);
+    }
+    const ordered = entries.filter((e) => isServerEntry(e, sumBySlug))
+      .concat(entries.filter((e) => !isServerEntry(e, sumBySlug)));
+    for (const e of ordered) {
       const a = document.createElement('a');
-      a.className = 'service-btn';
+      a.className = 'service-btn' + (isServerEntry(e, sumBySlug) ? ' server-btn' : '');
       a.href = 'site.html?site=' + encodeURIComponent(e.slug);
       a.innerHTML = svcIconHtml(e, sumBySlug) + '<span>' + esc(cleanName(e, sumBySlug)) + '</span>';
       linksEl.appendChild(a);
     }
-    linksEl.style.display = seen.size ? '' : 'none';
-    if (linksTitleEl) linksTitleEl.style.display = seen.size ? '' : 'none';
+    const serviceCount = countAffectedServices(entries, sumBySlug);
+    linksEl.style.display = entries.length ? '' : 'none';
+    if (linksTitleEl) {
+      linksTitleEl.textContent = 'Затронуто сервисов (' + serviceCount + '):';
+      linksTitleEl.style.display = entries.length ? '' : 'none';
+    }
   }
 
   // Admin comments from GitHub Issues (api/issue-comments.json), newest first.

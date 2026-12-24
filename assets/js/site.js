@@ -396,7 +396,7 @@
       }
       const activeTitle = document.getElementById('activeTitle');
       if (activeTitle) {
-        activeTitle.textContent = '⚡️ Активные события' + (activeList.length ? ' (' + activeList.length + ')' : '');
+        activeTitle.textContent = '⚡️ Активные события' + (activeGroups.length ? ' (' + activeGroups.length + ')' : '');
         activeTitle.style.display = activeGroups.length ? '' : 'none';
       }
 
@@ -439,7 +439,7 @@
     allPastGroups = groupByIssue(list, sumBySlug)
       .sort((a, b) => ((b.main.issue_number || 0) - (a.main.issue_number || 0)));
     const pastTitle = document.getElementById('pastTitle');
-    if (pastTitle) pastTitle.textContent = '✅ Прошлые события (' + list.length + ')';
+    if (pastTitle) pastTitle.textContent = '✅ Прошлые события (' + allPastGroups.length + ')';
     if (resetPage) pastPage = 1;
     renderPast();
   }
