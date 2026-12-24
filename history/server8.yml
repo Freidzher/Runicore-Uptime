@@ -1,6 +1,6 @@
-status: up
+status: down
 code: 400
-responseTime: 3131
-lastUpdated: 2026-12-24T23:30:51+00:00
-startTime: 2026-09-26T16:15:42+00:00
+responseTime: 21758
+lastUpdated: 2026-12-24T23:35:50+00:00
+startTime: 2026-09-26T16:20:41+00:00
 generator: Runicore
