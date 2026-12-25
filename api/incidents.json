@@ -26,5 +26,18 @@
   ],
   "desc": "",
   "event_id": "e2026-12-24T23:35:50+00:00-SERVER12"
+ },
+ {
+  "issue_number": 361,
+  "opened": "2026-12-25T23:05:31+00:00",
+  "name": "Подписка",
+  "slug": "server3",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "Подписка — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 3252 мс",
+  "code": 0,
+  "ms": 3252,
+  "event_id": "e2026-12-25T23:05:31+00:00-SERVER3"
  }
 ]
