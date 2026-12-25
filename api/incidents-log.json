@@ -9976,5 +9976,25 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 25232 мс"
+ },
+ {
+  "name": "Подписка",
+  "slug": "server3",
+  "issue_number": 361,
+  "event_id": "e2026-12-25T23:05:31+00:00-SERVER3",
+  "opened": "2026-12-25T23:05:31+00:00",
+  "resolved": "2026-12-25T23:10:31+00:00",
+  "minutes": 5,
+  "code": 0,
+  "ms": 3252,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "Подписка — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 3252 мс"
  }
 ]
