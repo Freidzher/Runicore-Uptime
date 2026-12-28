@@ -10696,5 +10696,25 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 25190 мс"
+ },
+ {
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "issue_number": 369,
+  "event_id": "e2026-12-28T12:21:08+00:00-SERVER1",
+  "opened": "2026-12-28T12:21:08+00:00",
+  "resolved": "2026-12-28T12:25:28+00:00",
+  "minutes": 4,
+  "code": 200,
+  "ms": 36718,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "Сайт-визитка — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 36718 мс"
  }
 ]
