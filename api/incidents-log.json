@@ -10943,7 +10943,7 @@
   "issue_number": 378,
   "event_id": "e2026-12-28T16:46:07+00:00-SERVER2",
   "opened": "2026-12-28T16:46:07+00:00",
-  "resolved": "2026-12-28T16:51:10+00:00",
+  "resolved": "2026-12-28T16:51:13Z",
   "minutes": 5,
   "code": 0,
   "ms": 33114,
@@ -10956,5 +10956,45 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 33114 мс"
+ },
+ {
+  "name": "Подписка",
+  "slug": "server3",
+  "issue_number": 379,
+  "event_id": "e2026-12-28T16:50:55+00:00-SERVER3",
+  "opened": "2026-12-28T16:50:55+00:00",
+  "resolved": "2026-12-28T16:55:41+00:00",
+  "minutes": 5,
+  "code": 200,
+  "ms": 24060,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "Подписка — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 24060 мс"
+ },
+ {
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "issue_number": 380,
+  "event_id": "e2026-12-28T16:50:55+00:00-SERVER3",
+  "opened": "2026-12-28T16:51:09+00:00",
+  "resolved": "2026-12-28T16:56:11+00:00",
+  "minutes": 5,
+  "code": 200,
+  "ms": 37303,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "Сайт-визитка — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 37303 мс"
  }
 ]
