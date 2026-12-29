@@ -13056,5 +13056,105 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 25101 мс"
+ },
+ {
+  "name": "База знаний",
+  "slug": "server2",
+  "issue_number": 404,
+  "event_id": "e2026-12-29T23:06:06+00:00-SERVER2",
+  "opened": "2026-12-29T23:06:06+00:00",
+  "resolved": "2026-12-29T23:10:53+00:00",
+  "minutes": 5,
+  "code": 0,
+  "ms": 25070,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 25070 мс"
+ },
+ {
+  "name": "Подписка",
+  "slug": "server3",
+  "issue_number": 404,
+  "event_id": "e2026-12-29T23:06:06+00:00-SERVER2",
+  "opened": "2026-12-29T23:06:06+00:00",
+  "resolved": "2026-12-29T23:10:51+00:00",
+  "minutes": 5,
+  "code": 0,
+  "ms": 25406,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 25070 мс"
+ },
+ {
+  "name": "Москва",
+  "slug": "server7",
+  "issue_number": 404,
+  "event_id": "e2026-12-29T23:06:06+00:00-SERVER2",
+  "opened": "2026-12-29T23:06:06+00:00",
+  "resolved": "2026-12-29T23:10:50+00:00",
+  "minutes": 5,
+  "code": 0,
+  "ms": 25027,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 25070 мс"
+ },
+ {
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "issue_number": 404,
+  "event_id": "e2026-12-29T23:06:06+00:00-SERVER2",
+  "opened": "2026-12-29T23:06:06+00:00",
+  "resolved": "2026-12-29T23:10:53+00:00",
+  "minutes": 5,
+  "code": 0,
+  "ms": 25670,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 25070 мс"
+ },
+ {
+  "name": "Служба поддержки",
+  "slug": "server6",
+  "issue_number": 404,
+  "event_id": "e2026-12-29T23:06:06+00:00-SERVER2",
+  "opened": "2026-12-29T23:06:06+00:00",
+  "resolved": "2026-12-29T23:10:51+00:00",
+  "minutes": 5,
+  "code": 0,
+  "ms": 25096,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 25070 мс"
  }
 ]
