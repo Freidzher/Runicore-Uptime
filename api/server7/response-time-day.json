@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
  "label": "response time 24h",
- "message": "805 ms",
- "color": "yellow"
+ "message": "787 ms",
+ "color": "green"
 }
