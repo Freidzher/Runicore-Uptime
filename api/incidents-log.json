@@ -15536,5 +15536,100 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 25227 мс"
+ },
+ {
+  "name": "🇷🇺 Москва",
+  "slug": "server7",
+  "issue_number": 429,
+  "opened": "2026-12-30T19:24:39Z",
+  "resolved": "2026-12-30T19:39:00Z",
+  "labels": [
+   "maintenance"
+  ],
+  "minutes": 14,
+  "code": 0,
+  "ms": 0,
+  "maintenance": true,
+  "mode": "maintenance",
+  "annulled": false,
+  "hidden": false,
+  "title": "🇷🇺 Москва — Перезапуск и обновление внутренних служб",
+  "desc": ""
+ },
+ {
+  "name": "База знаний",
+  "slug": "server2",
+  "issue_number": 429,
+  "opened": "2026-12-30T19:24:39Z",
+  "resolved": "2026-12-30T19:39:00Z",
+  "labels": [
+   "maintenance"
+  ],
+  "minutes": 14,
+  "code": 0,
+  "ms": 0,
+  "maintenance": true,
+  "mode": "maintenance",
+  "annulled": false,
+  "hidden": false,
+  "title": "🇷🇺 Москва — Перезапуск и обновление внутренних служб",
+  "desc": ""
+ },
+ {
+  "name": "Подписка",
+  "slug": "server3",
+  "issue_number": 429,
+  "opened": "2026-12-30T19:24:39Z",
+  "resolved": "2026-12-30T19:39:00Z",
+  "labels": [
+   "maintenance"
+  ],
+  "minutes": 14,
+  "code": 0,
+  "ms": 0,
+  "maintenance": true,
+  "mode": "maintenance",
+  "annulled": false,
+  "hidden": false,
+  "title": "🇷🇺 Москва — Перезапуск и обновление внутренних служб",
+  "desc": ""
+ },
+ {
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "issue_number": 429,
+  "opened": "2026-12-30T19:24:39Z",
+  "resolved": "2026-12-30T19:39:00Z",
+  "labels": [
+   "maintenance"
+  ],
+  "minutes": 14,
+  "code": 0,
+  "ms": 0,
+  "maintenance": true,
+  "mode": "maintenance",
+  "annulled": false,
+  "hidden": false,
+  "title": "🇷🇺 Москва — Перезапуск и обновление внутренних служб",
+  "desc": ""
+ },
+ {
+  "name": "Служба поддержки",
+  "slug": "server6",
+  "issue_number": 429,
+  "opened": "2026-12-30T19:24:39Z",
+  "resolved": "2026-12-30T19:39:00Z",
+  "labels": [
+   "maintenance"
+  ],
+  "minutes": 14,
+  "code": 0,
+  "ms": 0,
+  "maintenance": true,
+  "mode": "maintenance",
+  "annulled": false,
+  "hidden": false,
+  "title": "🇷🇺 Москва — Перезапуск и обновление внутренних служб",
+  "desc": ""
  }
 ]
