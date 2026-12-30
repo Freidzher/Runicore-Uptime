@@ -15631,5 +15631,105 @@
   "hidden": false,
   "title": "🇷🇺 Москва — Перезапуск и обновление внутренних служб",
   "desc": ""
+ },
+ {
+  "name": "База знаний",
+  "slug": "server2",
+  "issue_number": 430,
+  "event_id": "e2026-12-30T20:31:22+00:00-SERVER2",
+  "opened": "2026-12-30T20:31:22+00:00",
+  "resolved": "2026-12-30T20:35:30+00:00",
+  "minutes": 4,
+  "code": 200,
+  "ms": 22140,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 22140 мс"
+ },
+ {
+  "name": "Подписка",
+  "slug": "server3",
+  "issue_number": 430,
+  "event_id": "e2026-12-30T20:31:22+00:00-SERVER2",
+  "opened": "2026-12-30T20:31:22+00:00",
+  "resolved": "2026-12-30T20:35:29+00:00",
+  "minutes": 4,
+  "code": 200,
+  "ms": 16609,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 22140 мс"
+ },
+ {
+  "name": "Москва",
+  "slug": "server7",
+  "issue_number": 430,
+  "event_id": "e2026-12-30T20:31:22+00:00-SERVER2",
+  "opened": "2026-12-30T20:31:22+00:00",
+  "resolved": "2026-12-30T20:35:27+00:00",
+  "minutes": 4,
+  "code": 22,
+  "ms": 20207,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 22140 мс"
+ },
+ {
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "issue_number": 430,
+  "event_id": "e2026-12-30T20:31:22+00:00-SERVER2",
+  "opened": "2026-12-30T20:31:22+00:00",
+  "resolved": "2026-12-30T20:35:30+00:00",
+  "minutes": 4,
+  "code": 200,
+  "ms": 22184,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 22140 мс"
+ },
+ {
+  "name": "Служба поддержки",
+  "slug": "server6",
+  "issue_number": 430,
+  "event_id": "e2026-12-30T20:31:22+00:00-SERVER2",
+  "opened": "2026-12-30T20:31:22+00:00",
+  "resolved": "2026-12-30T20:35:29+00:00",
+  "minutes": 4,
+  "code": 200,
+  "ms": 20726,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 22140 мс"
  }
 ]
