@@ -15813,12 +15813,72 @@
   "desc": "- Код ошибки: 0\n- Время отклика: 25124 мс"
  },
  {
+  "name": "Подписка",
+  "slug": "server3",
+  "issue_number": 433,
+  "event_id": "e2026-12-30T23:41:09+00:00-SERVER2",
+  "opened": "2026-12-30T23:41:08+00:00",
+  "resolved": "2026-12-30T23:55:29+00:00",
+  "minutes": 14,
+  "code": 0,
+  "ms": 25215,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "Подписка — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 25215 мс"
+ },
+ {
+  "name": "База знаний",
+  "slug": "server2",
+  "issue_number": 432,
+  "event_id": "e2026-12-30T23:41:09+00:00-SERVER2",
+  "opened": "2026-12-30T23:41:09+00:00",
+  "resolved": "2026-12-30T23:55:30+00:00",
+  "minutes": 14,
+  "code": 0,
+  "ms": 26484,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 26484 мс"
+ },
+ {
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "issue_number": 434,
+  "event_id": "e2026-12-30T23:41:09+00:00-SERVER2",
+  "opened": "2026-12-30T23:41:09+00:00",
+  "resolved": "2026-12-30T23:55:30+00:00",
+  "minutes": 14,
+  "code": 0,
+  "ms": 26427,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "Сайт-визитка — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 26427 мс"
+ },
+ {
   "name": "Служба поддержки",
   "slug": "server6",
   "issue_number": 435,
   "event_id": "e2026-12-30T23:46:11+00:00-SERVER7",
   "opened": "2026-12-30T23:46:11+00:00",
-  "resolved": "2026-12-30T23:50:48+00:00",
+  "resolved": "2026-12-30T23:51:39Z",
   "minutes": 5,
   "code": 0,
   "ms": 25126,
@@ -15829,6 +15889,25 @@
   "labels": [
    "incident"
   ],
+  "title": "Москва — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 25026 мс"
+ },
+ {
+  "name": "Москва",
+  "slug": "server7",
+  "issue_number": 435,
+  "opened": "2026-12-30T23:46:11+00:00",
+  "resolved": "2026-12-30T23:51:39Z",
+  "labels": [
+   "incident"
+  ],
+  "minutes": 5,
+  "code": 0,
+  "ms": 25026,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
   "title": "Москва — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 25026 мс"
  }
