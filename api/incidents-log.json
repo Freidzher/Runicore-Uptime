@@ -14556,5 +14556,105 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 200\n- Время отклика: 21877 мс"
+ },
+ {
+  "name": "База знаний",
+  "slug": "server2",
+  "issue_number": 419,
+  "event_id": "e2026-12-30T12:16:22+00:00-SERVER2",
+  "opened": "2026-12-30T12:16:22+00:00",
+  "resolved": "2026-12-30T12:20:44+00:00",
+  "minutes": 4,
+  "code": 0,
+  "ms": 26516,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 26516 мс"
+ },
+ {
+  "name": "Подписка",
+  "slug": "server3",
+  "issue_number": 419,
+  "event_id": "e2026-12-30T12:16:22+00:00-SERVER2",
+  "opened": "2026-12-30T12:16:22+00:00",
+  "resolved": "2026-12-30T12:20:42+00:00",
+  "minutes": 4,
+  "code": 0,
+  "ms": 25217,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 26516 мс"
+ },
+ {
+  "name": "Москва",
+  "slug": "server7",
+  "issue_number": 419,
+  "event_id": "e2026-12-30T12:16:22+00:00-SERVER2",
+  "opened": "2026-12-30T12:16:22+00:00",
+  "resolved": "2026-12-30T12:20:40+00:00",
+  "minutes": 4,
+  "code": 22,
+  "ms": 15381,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 26516 мс"
+ },
+ {
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "issue_number": 419,
+  "event_id": "e2026-12-30T12:16:22+00:00-SERVER2",
+  "opened": "2026-12-30T12:16:22+00:00",
+  "resolved": "2026-12-30T12:20:44+00:00",
+  "minutes": 4,
+  "code": 0,
+  "ms": 27362,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 26516 мс"
+ },
+ {
+  "name": "Служба поддержки",
+  "slug": "server6",
+  "issue_number": 419,
+  "event_id": "e2026-12-30T12:16:22+00:00-SERVER2",
+  "opened": "2026-12-30T12:16:22+00:00",
+  "resolved": "2026-12-30T12:20:42+00:00",
+  "minutes": 4,
+  "code": 200,
+  "ms": 20923,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 26516 мс"
  }
 ]
