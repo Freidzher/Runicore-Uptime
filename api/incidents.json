@@ -26,5 +26,57 @@
   ],
   "desc": "",
   "event_id": "e2026-12-24T23:35:50+00:00-SERVER12"
+ },
+ {
+  "issue_number": 444,
+  "opened": "2026-12-31T05:11:09+00:00",
+  "name": "База знаний",
+  "slug": "server2",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 21968 мс",
+  "code": 200,
+  "ms": 21968,
+  "event_id": "e2026-12-31T05:11:09+00:00-SERVER2"
+ },
+ {
+  "issue_number": 445,
+  "opened": "2026-12-31T05:11:08+00:00",
+  "name": "Подписка",
+  "slug": "server3",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "Подписка — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 20995 мс",
+  "code": 200,
+  "ms": 20995,
+  "event_id": "e2026-12-31T05:11:09+00:00-SERVER2"
+ },
+ {
+  "issue_number": 446,
+  "opened": "2026-12-31T05:11:12+00:00",
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "Сайт-визитка — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 25214 мс",
+  "code": 0,
+  "ms": 25214,
+  "event_id": "e2026-12-31T05:11:09+00:00-SERVER2"
+ },
+ {
+  "issue_number": 447,
+  "opened": "2026-12-31T05:11:03+00:00",
+  "name": "Служба поддержки",
+  "slug": "server6",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "Служба поддержки — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 16387 мс",
+  "code": 200,
+  "ms": 16387,
+  "event_id": "e2026-12-31T05:11:09+00:00-SERVER2"
  }
 ]
