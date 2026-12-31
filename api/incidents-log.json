@@ -16450,5 +16450,25 @@
   ],
   "title": "Сайт-визитка — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 25214 мс"
+ },
+ {
+  "name": "Москва",
+  "slug": "server7",
+  "issue_number": 448,
+  "event_id": "e2026-12-31T06:40:56+00:00-SERVER2",
+  "opened": "2026-12-31T06:40:56+00:00",
+  "resolved": "2026-12-31T06:45:41+00:00",
+  "minutes": 5,
+  "code": 22,
+  "ms": 15383,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 17519 мс"
  }
 ]
