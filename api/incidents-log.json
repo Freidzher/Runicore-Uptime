@@ -16847,5 +16847,85 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 26177 мс"
+ },
+ {
+  "name": "Подписка",
+  "slug": "server3",
+  "issue_number": 454,
+  "event_id": "e2026-12-31T15:05:55+00:00-SERVER2",
+  "opened": "2026-12-31T15:05:50+00:00",
+  "resolved": "2026-12-31T15:10:41+00:00",
+  "minutes": 5,
+  "code": 200,
+  "ms": 16139,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "Подписка — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 16139 мс"
+ },
+ {
+  "name": "Служба поддержки",
+  "slug": "server6",
+  "issue_number": 456,
+  "event_id": "e2026-12-31T15:05:55+00:00-SERVER2",
+  "opened": "2026-12-31T15:05:54+00:00",
+  "resolved": "2026-12-31T15:10:42+00:00",
+  "minutes": 5,
+  "code": 200,
+  "ms": 20569,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "Служба поддержки — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 20569 мс"
+ },
+ {
+  "name": "База знаний",
+  "slug": "server2",
+  "issue_number": 453,
+  "event_id": "e2026-12-31T15:05:55+00:00-SERVER2",
+  "opened": "2026-12-31T15:05:55+00:00",
+  "resolved": "2026-12-31T15:10:43+00:00",
+  "minutes": 5,
+  "code": 200,
+  "ms": 21460,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 21460 мс"
+ },
+ {
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "issue_number": 455,
+  "event_id": "e2026-12-31T15:05:55+00:00-SERVER2",
+  "opened": "2026-12-31T15:06:00+00:00",
+  "resolved": "2026-12-31T15:10:43+00:00",
+  "minutes": 5,
+  "code": 0,
+  "ms": 25916,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "Сайт-визитка — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 25916 мс"
  }
 ]
