@@ -19625,5 +19625,25 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 25094 мс"
+ },
+ {
+  "name": "Москва",
+  "slug": "server7",
+  "issue_number": 485,
+  "event_id": "e2027-01-01T09:11:11+00:00-SERVER2",
+  "opened": "2027-01-01T09:11:11+00:00",
+  "resolved": "2027-01-01T09:15:55+00:00",
+  "minutes": 5,
+  "code": 22,
+  "ms": 20209,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 0\n- Время отклика: 25066 мс"
  }
 ]
