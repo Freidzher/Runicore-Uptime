@@ -26,5 +26,70 @@
   ],
   "desc": "",
   "event_id": "e2026-12-24T23:35:50+00:00-SERVER12"
+ },
+ {
+  "issue_number": 495,
+  "opened": "2027-01-01T17:36:06+00:00",
+  "name": "База знаний",
+  "slug": "server2",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 21387 мс",
+  "event_id": "e2027-01-01T17:36:06+00:00-SERVER2",
+  "code": 200,
+  "ms": 21387
+ },
+ {
+  "issue_number": 495,
+  "opened": "2027-01-01T17:36:06+00:00",
+  "name": "Подписка",
+  "slug": "server3",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 21387 мс",
+  "event_id": "e2027-01-01T17:36:06+00:00-SERVER2",
+  "code": 200,
+  "ms": 20607
+ },
+ {
+  "issue_number": 495,
+  "opened": "2027-01-01T17:36:06+00:00",
+  "name": "Москва",
+  "slug": "server7",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 21387 мс",
+  "event_id": "e2027-01-01T17:36:06+00:00-SERVER2",
+  "code": 22,
+  "ms": 20149
+ },
+ {
+  "issue_number": 495,
+  "opened": "2027-01-01T17:36:06+00:00",
+  "name": "Сайт-визитка",
+  "slug": "server1",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 21387 мс",
+  "event_id": "e2027-01-01T17:36:06+00:00-SERVER2",
+  "code": 0,
+  "ms": 25228
+ },
+ {
+  "issue_number": 495,
+  "opened": "2027-01-01T17:36:06+00:00",
+  "name": "Служба поддержки",
+  "slug": "server6",
+  "maintenance": false,
+  "mode": "incident",
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 21387 мс",
+  "event_id": "e2027-01-01T17:36:06+00:00-SERVER2",
+  "code": 0,
+  "ms": 25227
  }
 ]
