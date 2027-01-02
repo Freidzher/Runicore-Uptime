@@ -1,6 +1,6 @@
-status: up
+status: down
 code: 200
-responseTime: 1555
-lastUpdated: 2027-01-02T01:00:46+00:00
-startTime: 2026-10-04T11:00:58+00:00
+responseTime: 20829
+lastUpdated: 2027-01-02T01:06:02+00:00
+startTime: 2026-10-04T11:05:22+00:00
 generator: Runicore
