@@ -22621,5 +22621,25 @@
   ],
   "title": "База знаний — недоступен",
   "desc": "- Код ошибки: 0\n- Время отклика: 25646 мс"
+ },
+ {
+  "name": "База знаний",
+  "slug": "server2",
+  "issue_number": 515,
+  "event_id": "e2027-01-02T15:06:12+00:00-SERVER2",
+  "opened": "2027-01-02T15:06:12+00:00",
+  "resolved": "2027-01-02T15:10:31+00:00",
+  "minutes": 4,
+  "code": 200,
+  "ms": 46622,
+  "maintenance": false,
+  "mode": "incident",
+  "annulled": false,
+  "hidden": false,
+  "labels": [
+   "incident"
+  ],
+  "title": "База знаний — недоступен",
+  "desc": "- Код ошибки: 200\n- Время отклика: 46622 мс"
  }
 ]
